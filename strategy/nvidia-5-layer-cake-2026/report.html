@@ -1,0 +1,1703 @@
+<title>AI 五層蛋糕投資地圖</title>
+<style>
+  :root {
+    --bg: #F1F3F4;
+    --surface: #FFFFFF;
+    --surface-2: #E6EAEC;
+    --surface-3: #DDE2E5;
+    --ink: #12161A;
+    --ink-2: #4C555C;
+    --ink-3: #7C868D;
+    --rule: #D2D8DC;
+    --rule-strong: #B4BDC3;
+    --copper: #A0552A;
+    --copper-2: #8A4720;
+    --copper-wash: #F3E6DD;
+    --verdigris: #256B5F;
+    --verdigris-wash: #DFEDEA;
+    --oxide: #92352A;
+    --gold: #7A6014;
+    --bar-1: #7E3D1C;
+    --bar-2: #A0562A;
+    --bar-3: #C07A4C;
+    --bar-4: #DFAE8E;
+    --shadow: 0 1px 2px rgba(18,22,26,.05), 0 8px 24px -16px rgba(18,22,26,.25);
+
+    --display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Noto Serif TC", "Songti TC", "Source Han Serif TC", serif;
+    --body: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", "Cascadia Mono", Menlo, Consolas, "Noto Sans Mono", monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0E1215;
+      --surface: #161B1F;
+      --surface-2: #1E252A;
+      --surface-3: #262F35;
+      --ink: #E5EAEC;
+      --ink-2: #A2ADB4;
+      --ink-3: #76828A;
+      --rule: #2A3339;
+      --rule-strong: #3B464D;
+      --copper: #DA8E60;
+      --copper-2: #EBA87C;
+      --copper-wash: #2B1D14;
+      --verdigris: #5DB8A5;
+      --verdigris-wash: #14241F;
+      --oxide: #E07A6C;
+      --gold: #C9A93F;
+      --bar-1: #F0B189;
+      --bar-2: #D8925F;
+      --bar-3: #B7714A;
+      --bar-4: #8E5836;
+      --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px -16px rgba(0,0,0,.8);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #0E1215;
+    --surface: #161B1F;
+    --surface-2: #1E252A;
+    --surface-3: #262F35;
+    --ink: #E5EAEC;
+    --ink-2: #A2ADB4;
+    --ink-3: #76828A;
+    --rule: #2A3339;
+    --rule-strong: #3B464D;
+    --copper: #DA8E60;
+    --copper-2: #EBA87C;
+    --copper-wash: #2B1D14;
+    --verdigris: #5DB8A5;
+    --verdigris-wash: #14241F;
+    --oxide: #E07A6C;
+    --gold: #C9A93F;
+    --bar-1: #F0B189;
+    --bar-2: #D8925F;
+    --bar-3: #B7714A;
+    --bar-4: #8E5836;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px -16px rgba(0,0,0,.8);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .wrap {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 24px 96px;
+  }
+
+  /* ---------- masthead ---------- */
+  .masthead {
+    border-bottom: 2px solid var(--ink);
+    padding: 56px 0 28px;
+    margin-bottom: 8px;
+  }
+  .kicker {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--copper);
+    margin: 0 0 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    align-items: center;
+  }
+  .kicker span::before { content: "—"; margin-right: 10px; color: var(--rule-strong); }
+  .kicker span:first-child::before { content: none; margin: 0; }
+
+  h1.title {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(2.1rem, 5.2vw, 3.4rem);
+    line-height: 1.16;
+    letter-spacing: -.01em;
+    margin: 0 0 14px;
+    text-wrap: balance;
+  }
+  .subtitle {
+    font-family: var(--display);
+    font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+    color: var(--ink-2);
+    margin: 0 0 32px;
+    max-width: 34em;
+    line-height: 1.55;
+  }
+  .meta-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+  .meta-strip div {
+    background: var(--surface);
+    padding: 12px 16px;
+  }
+  .meta-strip dt {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin: 0 0 4px;
+  }
+  .meta-strip dd { margin: 0; font-size: 14.5px; font-weight: 600; }
+
+  /* ---------- layout ---------- */
+  .shell { display: block; }
+  @media (min-width: 1080px) {
+    .shell {
+      display: grid;
+      grid-template-columns: 216px minmax(0, 1fr);
+      gap: 56px;
+      align-items: start;
+    }
+  }
+
+  nav.toc {
+    display: none;
+    position: sticky;
+    top: 24px;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    padding-top: 40px;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  @media (min-width: 1080px) { nav.toc { display: block; } }
+  nav.toc p {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+  }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+  nav.toc a {
+    color: var(--ink-2);
+    text-decoration: none;
+    display: grid;
+    grid-template-columns: 26px 1fr;
+    gap: 6px;
+  }
+  nav.toc a b { font-family: var(--mono); font-weight: 500; color: var(--ink-3); font-size: 11.5px; }
+  nav.toc a:hover { color: var(--copper); }
+  nav.toc a:hover b { color: var(--copper); }
+  nav.toc a:focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; }
+
+  main { min-width: 0; padding-top: 40px; }
+
+  /* ---------- sections ---------- */
+  section { margin-bottom: 72px; scroll-margin-top: 24px; }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--copper);
+    margin: 0 0 10px;
+  }
+  h2.sec {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(1.55rem, 3.4vw, 2.15rem);
+    line-height: 1.25;
+    margin: 0 0 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--rule-strong);
+    text-wrap: balance;
+  }
+  .sec-lede {
+    color: var(--ink-2);
+    font-size: 17px;
+    max-width: 42em;
+    margin: 0 0 30px;
+  }
+  h3 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.24rem;
+    line-height: 1.4;
+    margin: 44px 0 14px;
+    text-wrap: balance;
+  }
+  h4 {
+    font-size: .93rem;
+    font-weight: 700;
+    letter-spacing: .02em;
+    color: var(--ink-2);
+    margin: 30px 0 10px;
+  }
+  p { margin: 0 0 16px; max-width: 46em; }
+  main ul, main ol { max-width: 46em; padding-left: 1.25em; margin: 0 0 18px; }
+  main li { margin-bottom: 8px; }
+  strong { font-weight: 700; }
+  a { color: var(--copper); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--copper); outline-offset: 2px; }
+  code {
+    font-family: var(--mono);
+    font-size: .88em;
+    background: var(--surface-2);
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+
+  /* ---------- tables ---------- */
+  .tw {
+    overflow-x: auto;
+    margin: 0 0 26px;
+    border: 1px solid var(--rule);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; line-height: 1.6; }
+  caption {
+    caption-side: top;
+    text-align: left;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    padding: 12px 16px 0;
+  }
+  th, td {
+    padding: 11px 16px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--rule);
+    font-variant-numeric: tabular-nums;
+  }
+  thead th {
+    font-size: 11.5px;
+    letter-spacing: .05em;
+    color: var(--ink-2);
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--rule-strong);
+    white-space: nowrap;
+    font-weight: 700;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: var(--surface-2); }
+  td.num, th.num { text-align: right; }
+  .nowrap { white-space: nowrap; }
+
+  /* ---------- callouts ---------- */
+  .call {
+    border-left: 3px solid var(--copper);
+    background: var(--copper-wash);
+    padding: 18px 22px;
+    margin: 0 0 26px;
+    max-width: 46em;
+  }
+  .call.pos { border-left-color: var(--verdigris); background: var(--verdigris-wash); }
+  .call p:last-child { margin-bottom: 0; }
+  .call .label {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--copper);
+    display: block;
+    margin-bottom: 7px;
+  }
+  .call.pos .label { color: var(--verdigris); }
+
+  /* ---------- stat tiles ---------- */
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin: 0 0 32px;
+  }
+  .tile { background: var(--surface); padding: 18px 18px 20px; }
+  .tile .v {
+    font-family: var(--display);
+    font-size: clamp(1.6rem, 3.4vw, 2.05rem);
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--copper);
+    font-variant-numeric: tabular-nums;
+    display: block;
+    margin-bottom: 6px;
+  }
+  .tile .k { font-size: 13px; color: var(--ink-2); line-height: 1.45; }
+  .tile .s { font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); margin-top: 8px; display: block; }
+
+  /* ---------- pills ---------- */
+  .pill {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: .08em;
+    padding: 2px 7px;
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+  .p-pos { color: var(--verdigris); }
+  .p-warn { color: var(--gold); }
+  .p-crit { color: var(--oxide); }
+  .p-neu { color: var(--ink-3); }
+
+  /* ---------- figures ---------- */
+  figure { margin: 0 0 32px; }
+  figure svg { display: block; max-width: 100%; height: auto; }
+  .figbox {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    padding: 22px;
+    overflow-x: auto;
+    box-shadow: var(--shadow);
+  }
+  figcaption {
+    font-size: 13px;
+    color: var(--ink-2);
+    margin-top: 12px;
+    line-height: 1.55;
+    max-width: 44em;
+  }
+  figcaption b { color: var(--ink); }
+
+  /* ---------- misc ---------- */
+  .disclaimer {
+    background: var(--surface-2);
+    border: 1px solid var(--rule);
+    padding: 20px 24px;
+    margin: 0 0 40px;
+    font-size: 13.5px;
+    color: var(--ink-2);
+    line-height: 1.7;
+  }
+  .disclaimer ol { padding-left: 1.2em; margin: 0; max-width: none; }
+  .disclaimer li { margin-bottom: 6px; }
+  .disclaimer li:last-child { margin-bottom: 0; }
+
+  .closer {
+    border-top: 2px solid var(--ink);
+    padding-top: 28px;
+    margin-top: 24px;
+  }
+  .closer ol { counter-reset: c; list-style: none; padding: 0; max-width: 46em; }
+  .closer ol li {
+    counter-increment: c;
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .closer ol li::before {
+    content: counter(c);
+    font-family: var(--display);
+    font-size: 1.7rem;
+    line-height: 1;
+    color: var(--copper);
+    font-weight: 600;
+  }
+  .foot {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+    font-size: 12.5px;
+    color: var(--ink-3);
+    line-height: 1.7;
+  }
+  .srcs { columns: 2 260px; column-gap: 32px; font-size: 13px; }
+  .srcs li { break-inside: avoid; margin-bottom: 9px; }
+  h3.srch { margin-top: 30px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="kicker"><span>全球戰略投資報告</span><span>Private Equity 專用</span><span>2026 年 8 月</span></p>
+  <h1 class="title">AI 五層蛋糕：從電子到現金流的資本配置藍圖</h1>
+  <p class="subtitle">以 NVIDIA 黃仁勳「能源—晶片—基礎設施—模型—應用」框架，拆解私募基金在本輪 AI 建設週期中該站的位置、該迴避的層級，以及該要求的合約結構。</p>
+  <dl class="meta-strip">
+    <div><dt>分析框架</dt><dd>五層蛋糕（約束層級再詮釋）</dd></div>
+    <div><dt>對象</dt><dd>PE 投資委員會 / LP 配置委員會</dd></div>
+    <div><dt>資料截止</dt><dd>2026 年 8 月上旬</dd></div>
+    <div><dt>核心結論</dt><dd>做多瓶頸層，不做多敘事</dd></div>
+  </dl>
+</header>
+
+<div class="shell">
+
+<nav class="toc" aria-label="目錄">
+  <p>目錄</p>
+  <ol>
+    <li><a href="#s0"><b>00</b>執行摘要</a></li>
+    <li><a href="#s1"><b>01</b>框架與正確用法</a></li>
+    <li><a href="#s2"><b>02</b>第一層 · 能源</a></li>
+    <li><a href="#s3"><b>03</b>第二層 · 晶片</a></li>
+    <li><a href="#s4"><b>04</b>第三層 · 基礎設施</a></li>
+    <li><a href="#s5"><b>05</b>第四層 · 模型</a></li>
+    <li><a href="#s6"><b>06</b>第五層 · 應用</a></li>
+    <li><a href="#s7"><b>07</b>橫向主題</a></li>
+    <li><a href="#s8"><b>08</b>投資組合建構</a></li>
+    <li><a href="#s9"><b>09</b>情境與監控</a></li>
+    <li><a href="#s10"><b>10</b>執行路線圖</a></li>
+    <li><a href="#s11"><b>11</b>盡職調查清單</a></li>
+    <li><a href="#sa"><b>A</b>五層對照地圖</a></li>
+    <li><a href="#sb"><b>B</b>數據信心度</a></li>
+    <li><a href="#sc"><b>C</b>名詞表</a></li>
+    <li><a href="#sd"><b>D</b>資料來源</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<div class="disclaimer">
+  <ol>
+    <li>本報告為產業結構與資本配置之策略分析，<strong>非投資建議</strong>，不構成任何證券之要約或推介。</li>
+    <li>所有第三方數據均標註來源。因部分私有公司財務數據僅來自二手彙整平台，本報告對關鍵數據標註<strong>信心度（高／中／低）</strong>，見附錄 B。</li>
+    <li>單位經濟學模型（4.3 節）、配置權重（第 8 章）、情境機率（第 9 章）為<strong>分析師自行推導</strong>，非引用外部研究；假設已完整揭露。</li>
+    <li>以美元計價；「兆」指 trillion（10<sup>12</sup>）。</li>
+  </ol>
+</div>
+
+<section id="s0">
+  <p class="eyebrow">00 — Executive Summary</p>
+  <h2 class="sec">執行摘要</h2>
+
+  <div class="call">
+    <span class="label">核心命題</span>
+    <p><strong>五層蛋糕不是一條價值鏈，而是一組「約束層級」（constraint hierarchy）。超額報酬歸屬於當下的瓶頸層，而非最上層。</strong>私募基金的正確策略，不是押注 AI 會贏，而是把資本部署在「無論 AI 應用層何時兌現、都必須先被建造出來的實體瓶頸」上，並用合約結構把上層的兌現風險隔離出去。</p>
+  </div>
+
+  <div class="tiles">
+    <div class="tile">
+      <span class="v">≈$1兆</span>
+      <span class="k">2026 年全球資料中心資本支出</span>
+      <span class="s">Dell'Oro · 2030 年上看 1.7 兆</span>
+    </div>
+    <div class="tile">
+      <span class="v">1.4%</span>
+      <span class="k">美國主要市場資料中心空置率（北維吉尼亞 0.5%）</span>
+      <span class="s">JLL / CBRE</span>
+    </div>
+    <div class="tile">
+      <span class="v">160週</span>
+      <span class="k">大型變壓器交期，燃氣輪機達 3–4 年</span>
+      <span class="s">pv magazine / Terrapin</span>
+    </div>
+    <div class="tile">
+      <span class="v">39%</span>
+      <span class="k">能在損益表歸因出 AI 帶來 EBIT 影響的企業比例</span>
+      <span class="s">企業調查 · 本報告首要驗證指標</span>
+    </div>
+  </div>
+
+  <h3>十項核心判斷</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th style="width:34px">#</th><th>判斷</th><th>對 PE 的意涵</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>瓶頸已從晶片（2023–24）下移至<strong>能源與電力設備（2025–26）</strong>，將於 2027–28 上移至<strong>應用層變現</strong></td><td>資本應部署在瓶頸遷移路徑的「前一站」</td></tr>
+        <tr><td>2</td><td>2026 年全球資料中心 capex 逼近 <strong>1 兆美元</strong>，2030 年上看 1.7 兆</td><td>這是資本吸收型產業，不缺故事，缺<strong>可交付的產能</strong></td></tr>
+        <tr><td>3</td><td>真正稀缺的不是資本，是<strong>已併網、可施工的電力</strong></td><td>Powered land 與電力設備供應鏈是最硬的護城河</td></tr>
+        <tr><td>4</td><td>空置率 1.4%、2026 年新交付產能 <strong>96% 已預租</strong></td><td>現金流可見度極高，但進場價格已反映利多</td></tr>
+        <tr><td>5</td><td>第二層（晶片）對 PE <strong>幾乎不可直接投資</strong></td><td>正確路徑是設備零組件、材料、封測服務、集團分拆</td></tr>
+        <tr><td>6</td><td>第四層（模型）正在打<strong>價格戰</strong>，同級推理成本一年降約 10 倍</td><td>不具 LBO 條件，不應出現在收購型基金</td></tr>
+        <tr><td>7</td><td>第五層是價值實現處，但僅 <strong>39%</strong> 企業能歸因出 EBIT 影響</td><td><strong>落差本身就是機會</strong>：買勞力密集服務業，用 AI 重寫成本結構</td></tr>
+        <tr><td>8</td><td>PE 最大的 AI 曝險是「<strong>已經持有什麼</strong>」。軟體收購中位數倍數由 6.4x 跌至 <strong>3.2x</strong></td><td>存量組合的 AI 抗性盡調，優先於新增部位</td></tr>
+        <tr><td>9</td><td>融資結構出現<strong>循環性</strong>；BIS 已警示表外槓桿</td><td>承作的是交易對手信用，不是 AI 敘事 → 做<strong>換租測試</strong></td></tr>
+        <tr><td>10</td><td>五層共用同一風險因子：<strong>超大規模業者的 capex 決策</strong></td><td>跨層分散 ≠ 分散風險；真正分散來自合約與資本結構</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>建議配置（以 20–30 億美元多策略 AI 主題授權為例）</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>層級</th><th class="num">權重</th><th>主要工具</th><th class="num">目標毛 IRR</th><th class="num">持有期</th><th>角色</th></tr></thead>
+      <tbody>
+        <tr><td><strong>L1 能源與電力</strong></td><td class="num"><strong>30–35%</strong></td><td>Infra equity、平台型 buy-and-build、專案股權</td><td class="num">15–20%</td><td class="num">5–10 年</td><td><span class="pill p-pos">核心壓艙石</span></td></tr>
+        <tr><td><strong>L2 晶片供應鏈</strong></td><td class="num"><strong>5–10%</strong></td><td>分拆案、精密零組件、材料、封測服務</td><td class="num">20–25%</td><td class="num">4–6 年</td><td><span class="pill p-warn">機會型</span></td></tr>
+        <tr><td><strong>L3 基礎設施</strong></td><td class="num"><strong>30–35%</strong></td><td>資料中心平台、機電／散熱／施工／運維併購</td><td class="num">18–25%</td><td class="num">4–7 年</td><td><span class="pill p-pos">核心＋現金流</span></td></tr>
+        <tr><td><strong>L4 模型</strong></td><td class="num"><strong>0–5%</strong></td><td>次級市場折價、結構化優先股；不做直接控股</td><td class="num">—</td><td class="num">—</td><td><span class="pill p-crit">原則迴避</span></td></tr>
+        <tr><td><strong>L5 應用</strong></td><td class="num"><strong>15–20%</strong></td><td>垂直 AI 併購、Services-as-Software</td><td class="num">25–35%</td><td class="num">4–6 年</td><td><span class="pill p-pos">超額報酬來源</span></td></tr>
+        <tr><td>現金／機會準備</td><td class="num">5–10%</td><td>待價格重設時的乾火藥</td><td class="num">—</td><td class="num">—</td><td><span class="pill p-neu">逆週期彈藥</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>設計原則：</strong>L1＋L3 提供合約化現金流與債務承載能力（下檔保護）；L5 提供 alpha；L2 為機會型；L4 原則上迴避直接曝險。</p>
+</section>
+
+<section id="s1">
+  <p class="eyebrow">01 — Framework</p>
+  <h2 class="sec">框架：為何是「五層蛋糕」，以及它的正確用法</h2>
+  <p class="sec-lede">原始論述來自 NVIDIA；但要用在資本配置上，必須先把它從「價值鏈」改讀成「約束層級」。這一節的重新詮釋，決定了後面所有配置建議。</p>
+
+  <h3>1.1 原始論述</h3>
+  <p>NVIDIA 創辦人暨執行長黃仁勳於 <strong>2026 年 1 月世界經濟論壇（達沃斯）</strong>提出「AI 是一個五層蛋糕」，並於 <strong>3 月 10 日</strong>以罕見的署名長文完整闡述。其核心主張：</p>
+  <div class="call">
+    <span class="label">原文引述</span>
+    <p>「AI 不是一個聰明的應用程式，也不是單一模型。它是像電力與網際網路一樣的<strong>基礎設施</strong>。」他並將整體形容為「<strong>人類歷史上最大規模的基礎建設工程</strong>」，且直言：無法或不願建設能源產能的國家與地區，將無法參與 AI 經濟的基礎層。</p>
+  </div>
+
+  <figure>
+    <div class="figbox">
+      <svg viewBox="0 0 760 470" role="img" aria-label="五層蛋糕結構圖：由下而上為能源、晶片、基礎設施、模型、應用；產出由下往上流動，資金由上往下流動，每一層的支出即為下一層的營收。目前瓶頸位於最底層的能源。" style="min-width:700px">
+        <defs>
+          <marker id="ah-up" viewBox="0 0 10 10" refX="5" refY="9" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M0,9 L5,0 L10,9 Z" fill="currentColor"/>
+          </marker>
+          <marker id="ah-dn" viewBox="0 0 10 10" refX="5" refY="1" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M0,1 L5,10 L10,1 Z" fill="currentColor"/>
+          </marker>
+        </defs>
+
+        <text x="100" y="34" font-size="13" font-weight="700" fill="currentColor">五層蛋糕＝約束層級</text>
+        <text x="100" y="52" font-size="11.5" fill="currentColor" opacity=".65">產出向上流動，資金向下流動；經濟租集中於最緊的一層</text>
+        <text x="558" y="52" font-size="10.5" fill="currentColor" opacity=".65" text-anchor="middle">瓶頸強度</text>
+
+        <!-- upward: output flow -->
+        <line x1="62" y1="420" x2="62" y2="66" stroke="currentColor" stroke-width="1.5" marker-end="url(#ah-up)"/>
+        <text x="46" y="245" font-size="11.5" fill="currentColor" opacity=".75" text-anchor="middle" transform="rotate(-90 46 245)">產出：電子 → FLOPs → tokens → 工作成果</text>
+
+        <!-- downward: money flow -->
+        <line x1="700" y1="70" x2="700" y2="424" stroke="currentColor" stroke-width="1.5" marker-end="url(#ah-dn)"/>
+        <text x="716" y="245" font-size="11.5" fill="currentColor" opacity=".75" text-anchor="middle" transform="rotate(90 716 245)">資金：每層的支出即為下層的營收</text>
+
+        <!-- L5 -->
+        <rect x="100" y="70" width="520" height="62" fill="var(--surface-2)" stroke="currentColor" stroke-opacity=".35"/>
+        <text x="116" y="96" font-size="13" font-family="ui-monospace, monospace" fill="var(--copper)">L5</text>
+        <text x="156" y="96" font-size="15" font-weight="700" fill="currentColor">應用</text>
+        <text x="156" y="116" font-size="11.5" fill="currentColor" opacity=".7">藥物研發、機器人、法律 copilot、自駕　—　經濟價值產生之處</text>
+        <rect x="520" y="95" width="12" height="12" fill="currentColor"/>
+        <rect x="536" y="95" width="12" height="12" fill="currentColor"/>
+        <rect x="552" y="95" width="12" height="12" fill="none" stroke="currentColor" stroke-opacity=".4"/>
+        <rect x="568" y="95" width="12" height="12" fill="none" stroke="currentColor" stroke-opacity=".4"/>
+        <rect x="584" y="95" width="12" height="12" fill="none" stroke="currentColor" stroke-opacity=".4"/>
+
+        <!-- L4 -->
+        <rect x="100" y="142" width="520" height="62" fill="var(--surface-2)" stroke="currentColor" stroke-opacity=".35"/>
+        <text x="116" y="168" font-size="13" font-family="ui-monospace, monospace" fill="var(--copper)">L4</text>
+        <text x="156" y="168" font-size="15" font-weight="700" fill="currentColor">模型</text>
+        <text x="156" y="188" font-size="11.5" fill="currentColor" opacity=".7">語言、生物、化學、物理、金融與真實世界的基礎模型</text>
+        <rect x="520" y="167" width="12" height="12" fill="currentColor"/>
+        <rect x="536" y="167" width="12" height="12" fill="currentColor"/>
+        <rect x="552" y="167" width="12" height="12" fill="none" stroke="currentColor" stroke-opacity=".4"/>
+        <rect x="568" y="167" width="12" height="12" fill="none" stroke="currentColor" stroke-opacity=".4"/>
+        <rect x="584" y="167" width="12" height="12" fill="none" stroke="currentColor" stroke-opacity=".4"/>
+
+        <!-- L3 -->
+        <rect x="100" y="214" width="520" height="62" fill="var(--surface-2)" stroke="currentColor" stroke-opacity=".35"/>
+        <text x="116" y="240" font-size="13" font-family="ui-monospace, monospace" fill="var(--copper)">L3</text>
+        <text x="156" y="240" font-size="15" font-weight="700" fill="currentColor">基礎設施</text>
+        <text x="156" y="260" font-size="11.5" fill="currentColor" opacity=".7">資料中心、機電、散熱、網通、伺服器組裝、雲端</text>
+        <rect x="520" y="239" width="12" height="12" fill="currentColor"/>
+        <rect x="536" y="239" width="12" height="12" fill="currentColor"/>
+        <rect x="552" y="239" width="12" height="12" fill="currentColor"/>
+        <rect x="568" y="239" width="12" height="12" fill="currentColor"/>
+        <rect x="584" y="239" width="12" height="12" fill="none" stroke="currentColor" stroke-opacity=".4"/>
+
+        <!-- L2 -->
+        <rect x="100" y="286" width="520" height="62" fill="var(--surface-2)" stroke="currentColor" stroke-opacity=".35"/>
+        <text x="116" y="312" font-size="13" font-family="ui-monospace, monospace" fill="var(--copper)">L2</text>
+        <text x="156" y="312" font-size="15" font-weight="700" fill="currentColor">晶片</text>
+        <text x="156" y="332" font-size="11.5" fill="currentColor" opacity=".7">GPU、客製化 ASIC、HBM、先進封裝（CoWoS）</text>
+        <rect x="520" y="311" width="12" height="12" fill="currentColor"/>
+        <rect x="536" y="311" width="12" height="12" fill="currentColor"/>
+        <rect x="552" y="311" width="12" height="12" fill="currentColor"/>
+        <rect x="568" y="311" width="12" height="12" fill="currentColor"/>
+        <rect x="584" y="311" width="12" height="12" fill="none" stroke="currentColor" stroke-opacity=".4"/>
+
+        <!-- L1 — current bottleneck, the one hue -->
+        <rect x="100" y="358" width="520" height="62" fill="var(--copper-wash)" stroke="var(--copper)" stroke-width="2"/>
+        <text x="116" y="384" font-size="13" font-family="ui-monospace, monospace" fill="var(--copper)">L1</text>
+        <text x="156" y="384" font-size="15" font-weight="700" fill="currentColor">能源</text>
+        <text x="156" y="404" font-size="11.5" fill="currentColor" opacity=".75">發電、輸配電設備、併網容量　—　決定整個系統的物理上限</text>
+        <rect x="520" y="383" width="12" height="12" fill="var(--copper)"/>
+        <rect x="536" y="383" width="12" height="12" fill="var(--copper)"/>
+        <rect x="552" y="383" width="12" height="12" fill="var(--copper)"/>
+        <rect x="568" y="383" width="12" height="12" fill="var(--copper)"/>
+        <rect x="584" y="383" width="12" height="12" fill="var(--copper)"/>
+        <text x="620" y="446" font-size="11.5" font-weight="700" fill="var(--copper)" text-anchor="end">← 2026 年當下的瓶頸層：經濟租集中於此</text>
+      </svg>
+    </div>
+    <figcaption><b>圖 1｜五層蛋糕作為約束層級。</b>整個系統的產出受限於最緊的一層，而經濟租會集中在該層，直到瓶頸被資本解除為止。2026 年的瓶頸在最底層——不是發電本身，而是「可交付到機櫃的併網電力」。</figcaption>
+  </figure>
+
+  <h3>1.2 分析師的再詮釋：這是「約束層級」，不是價值鏈</h3>
+  <p>多數解讀把五層當成<strong>價值鏈</strong>（上游 → 下游），隱含「每一層都會依比例受惠」。這個假設在投資上是錯的。正確的讀法是：</p>
+  <div class="call">
+    <p>整個系統的產出（可販售的智慧）受限於<strong>最緊的那一層</strong>。經濟租會集中在瓶頸層，直到該瓶頸被資本解除為止。</p>
+  </div>
+  <p><strong>推論一：報酬不是平均分配的，是輪動的。</strong>2023–24 年瓶頸在 GPU 與 CoWoS，NVIDIA 與台積電賺走絕大部分經濟租。2025–26 年瓶頸下移到電力：併網容量、變壓器、開關設備、燃氣輪機——這些過去被視為低成長的工業資產，現在擁有訂價權。</p>
+  <p><strong>推論二：解除瓶頸的資本支出，就是下一層的營收。</strong>這是判斷各層成長率最可靠的方法，也是辨識「真實需求 vs 自我強化」的關鍵（見 7.1 節）。</p>
+  <p><strong>推論三：最上層的變現速度，決定整個結構的償債能力。</strong>若 L5 兌現延後 2–3 年，L1–L3 不會歸零，但<strong>融資結構會出問題</strong>——這是本輪循環最重要的單一風險。</p>
+
+  <h3>1.3 瓶頸遷移路徑：2023 → 2028</h3>
+
+  <figure>
+    <div class="figbox">
+      <svg viewBox="0 0 760 250" role="img" aria-label="瓶頸遷移時間軸：2023到24年瓶頸在GPU與先進封裝，2025到26年在併網電力與電力設備，2026到27年在HBM與可交付產能，2027到28年預期在應用層變現能力。" style="min-width:700px">
+        <defs>
+          <marker id="ah-rt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M1,0 L10,5 L1,10 Z" fill="currentColor"/>
+          </marker>
+        </defs>
+
+        <line x1="30" y1="150" x2="736" y2="150" stroke="currentColor" stroke-width="1.5" marker-end="url(#ah-rt)"/>
+
+        <!-- 2023-24 -->
+        <rect x="40" y="48" width="152" height="76" fill="var(--surface-2)" stroke="currentColor" stroke-opacity=".35"/>
+        <text x="54" y="72" font-size="11" font-family="ui-monospace, monospace" fill="currentColor" opacity=".6">L2</text>
+        <text x="54" y="94" font-size="13" font-weight="700" fill="currentColor">GPU · CoWoS</text>
+        <text x="54" y="112" font-size="11" fill="currentColor" opacity=".7">先進封裝產能</text>
+        <line x1="116" y1="124" x2="116" y2="150" stroke="currentColor" stroke-opacity=".4"/>
+        <circle cx="116" cy="150" r="4" fill="var(--bg)" stroke="currentColor" stroke-width="1.5"/>
+        <text x="116" y="174" font-size="12" font-weight="700" fill="currentColor" text-anchor="middle">2023–24</text>
+        <text x="116" y="194" font-size="11" fill="currentColor" opacity=".65" text-anchor="middle">租金 → 晶片設計商</text>
+        <text x="116" y="212" font-size="11" fill="currentColor" opacity=".65" text-anchor="middle">與晶圓代工</text>
+
+        <!-- 2025-26 CURRENT -->
+        <rect x="212" y="42" width="152" height="82" fill="var(--copper-wash)" stroke="var(--copper)" stroke-width="2"/>
+        <text x="226" y="66" font-size="11" font-family="ui-monospace, monospace" fill="var(--copper)">L1</text>
+        <text x="226" y="88" font-size="13" font-weight="700" fill="currentColor">併網電力</text>
+        <text x="226" y="106" font-size="11" fill="currentColor" opacity=".75">變壓器 · 開關 · 輪機</text>
+        <line x1="288" y1="124" x2="288" y2="150" stroke="var(--copper)" stroke-width="1.5"/>
+        <circle cx="288" cy="150" r="5.5" fill="var(--copper)"/>
+        <text x="288" y="174" font-size="12" font-weight="700" fill="var(--copper)" text-anchor="middle">2025–26　現在</text>
+        <text x="288" y="194" font-size="11" fill="currentColor" opacity=".65" text-anchor="middle">租金 → 電力設備商</text>
+        <text x="288" y="212" font-size="11" fill="currentColor" opacity=".65" text-anchor="middle">機電承包 · powered land</text>
+
+        <!-- 2026-27 -->
+        <rect x="384" y="48" width="152" height="76" fill="var(--surface-2)" stroke="currentColor" stroke-opacity=".35"/>
+        <text x="398" y="72" font-size="11" font-family="ui-monospace, monospace" fill="currentColor" opacity=".6">L2 · L3</text>
+        <text x="398" y="94" font-size="13" font-weight="700" fill="currentColor">HBM · 可交付產能</text>
+        <text x="398" y="112" font-size="11" fill="currentColor" opacity=".7">記憶體與封裝</text>
+        <line x1="460" y1="124" x2="460" y2="150" stroke="currentColor" stroke-opacity=".4"/>
+        <circle cx="460" cy="150" r="4" fill="var(--bg)" stroke="currentColor" stroke-width="1.5"/>
+        <text x="460" y="174" font-size="12" font-weight="700" fill="currentColor" text-anchor="middle">2026–27</text>
+        <text x="460" y="194" font-size="11" fill="currentColor" opacity=".65" text-anchor="middle">租金 → 記憶體三強</text>
+        <text x="460" y="212" font-size="11" fill="currentColor" opacity=".65" text-anchor="middle">封測 · 資料中心平台</text>
+
+        <!-- 2027-28 -->
+        <rect x="556" y="48" width="152" height="76" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="4 4"/>
+        <text x="570" y="72" font-size="11" font-family="ui-monospace, monospace" fill="currentColor" opacity=".6">L5</text>
+        <text x="570" y="94" font-size="13" font-weight="700" fill="currentColor">變現能力</text>
+        <text x="570" y="112" font-size="11" fill="currentColor" opacity=".7">企業導入與 ROI 證明</text>
+        <line x1="632" y1="124" x2="632" y2="150" stroke="currentColor" stroke-opacity=".4" stroke-dasharray="4 4"/>
+        <circle cx="632" cy="150" r="4" fill="var(--bg)" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/>
+        <text x="632" y="174" font-size="12" font-weight="700" fill="currentColor" text-anchor="middle">2027–28（預期）</text>
+        <text x="632" y="194" font-size="11" fill="currentColor" opacity=".65" text-anchor="middle">租金 → 能把 token</text>
+        <text x="632" y="212" font-size="11" fill="currentColor" opacity=".65" text-anchor="middle">轉成 EBIT 的應用商</text>
+      </svg>
+    </div>
+    <figcaption><b>圖 2｜瓶頸的遷移路徑，以及經濟租的歸屬。</b>私募基金的部署節奏應<strong>領先瓶頸一站</strong>：2026 年進場買已完全定價的變壓器產能，報酬有限；現在應布局的是 2027–28 才會變成瓶頸的環節——資料中心運維人力、電力工程服務，以及應用層的變現載體。</figcaption>
+  </figure>
+
+  <h3>1.4 統一度量：從電子到現金流</h3>
+  <p>要跨五層做一致比較，需要一個貫穿的度量。每一層的價值捕捉率 = f(稀缺性、可替代性、資本強度、技術折舊速度)。</p>
+  <div class="tw">
+    <table>
+      <caption>轉換效率鏈</caption>
+      <thead><tr><th>轉換環節</th><th>關鍵效率指標</th><th>誰在改善它</th><th>改善速度</th></tr></thead>
+      <tbody>
+        <tr><td class="nowrap">kWh → FLOPs</td><td>每瓦運算效能</td><td>NVIDIA、ASIC 設計商</td><td>每代 2–3 倍，年度節奏</td></tr>
+        <tr><td class="nowrap">FLOPs → tokens</td><td>推論最佳化、量化、快取</td><td>模型商、推論基礎設施</td><td><span class="pill p-pos">極快</span> 同級成本一年降約 10 倍</td></tr>
+        <tr><td class="nowrap">tokens → 工作成果</td><td>任務成功率、agent 可靠度</td><td>應用商</td><td><span class="pill p-warn">慢</span> 目前最大瓶頸</td></tr>
+        <tr><td class="nowrap">工作成果 → EBIT</td><td>流程重構、組織變革</td><td>企業自身</td><td><span class="pill p-crit">最慢</span> 僅 39% 企業能歸因</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="call pos">
+    <span class="label">這張表就是整份報告的核心</span>
+    <p>越往上，改善速度越慢、越不確定，但一旦兌現，價值捕捉率也越高。私募基金的比較優勢，恰好在<strong>最上（L5 的組織變革與成本重構）</strong>與<strong>最下（L1／L3 的實體資產與工程執行）</strong>，而不在中間。</p>
+  </div>
+
+  <h3>1.5 五層記分卡</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>評估項目</th><th>L1 能源</th><th>L2 晶片</th><th>L3 基礎設施</th><th>L4 模型</th><th>L5 應用</th></tr></thead>
+      <tbody>
+        <tr><td>成長動能</td><td>高且長（10 年+）</td><td>極高但週期性</td><td>極高</td><td>營收極高／獲利極差</td><td>高，兌現不均</td></tr>
+        <tr><td>瓶頸嚴重度</td><td><strong>5 / 5</strong></td><td>4 / 5</td><td>4 / 5</td><td>2 / 5</td><td>2 / 5（瓶頸在需求端）</td></tr>
+        <tr><td>PE 可及性（可 LBO 度）</td><td><span class="pill p-pos">高</span></td><td><span class="pill p-crit">低</span></td><td><span class="pill p-pos">高</span></td><td><span class="pill p-crit">極低</span></td><td><span class="pill p-pos">中高</span></td></tr>
+        <tr><td>資本強度</td><td>極高</td><td>極高</td><td>極高</td><td>極高</td><td>低</td></tr>
+        <tr><td>技術折舊風險</td><td><span class="pill p-pos">低</span> 20–30 年</td><td><span class="pill p-crit">極高</span> 3–6 年</td><td>中</td><td>極高</td><td>中</td></tr>
+        <tr><td>現金流可見度</td><td>高（PPA、take-or-pay）</td><td>中</td><td>高（預租 96%）</td><td>低</td><td>中</td></tr>
+        <tr><td>建議毛 IRR 門檻</td><td>15–20%</td><td>20–25%</td><td>18–25%</td><td>—</td><td>25–35%</td></tr>
+        <tr><td><strong>綜合評等</strong></td><td><strong>A</strong></td><td><strong>B−</strong> 可及性受限</td><td><strong>A</strong></td><td><strong>D</strong> 對 PE 而言</td><td><strong>A−</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s2">
+  <p class="eyebrow">02 — Layer 1</p>
+  <h2 class="sec">第一層 · 能源：最硬的約束，最適合 PE 的層級</h2>
+  <p class="sec-lede">市場普遍把「能源層」等同於「發電」，因此把資金推向 IPP 與核能股。這是錯誤的瓶頸定位——真正的約束在輸配電設備、併網許可與機電工程人力。</p>
+
+  <h3>2.1 需求規模與物理上限</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>指標</th><th>數值</th><th>來源／信心度</th></tr></thead>
+      <tbody>
+        <tr><td>全球資料中心用電（高成長情境）</td><td>2026 年可能超過 1,000 TWh</td><td>IEA／中</td></tr>
+        <tr><td>美國資料中心電力需求</td><td>2028 年可能達 150 GW</td><td>產業推估／中</td></tr>
+        <tr><td>資料中心占美國用電比重</td><td>2030 年 9–17%</td><td>多方推估／中</td></tr>
+        <tr><td>美國資料中心裝置容量</td><td>2026 年約 24 GW → 2030 年約 100 GW</td><td>產業推估／中</td></tr>
+        <tr><td>併網排隊時間</td><td>部分區域達 8 年</td><td>產業報導／中</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>2.2 供給端瓶頸解剖</h3>
+  <div class="tw">
+    <table>
+      <caption>設備交期（2026）</caption>
+      <thead><tr><th>設備</th><th>交期</th><th>對照</th></tr></thead>
+      <tbody>
+        <tr><td>變電站級變壓器（5–50 MVA）</td><td class="nowrap">75–110 週</td><td>—</td></tr>
+        <tr><td>大型 GSU／自耦變壓器（&gt;50 MVA）</td><td class="nowrap"><strong>100–150+ 週</strong></td><td>2023 年約 140 週 → 2026 年 &gt;160 週</td></tr>
+        <tr><td>中壓開關設備、大型發電機、UPS、ATS</td><td class="nowrap">疫情前的 2–4 倍</td><td>—</td></tr>
+        <tr><td>燃氣輪機</td><td class="nowrap"><strong>3–4 年</strong></td><td>主要製造商產能已排至 2028 年</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>需求端：2019–2025 年 GSU 變壓器需求成長 <strong>274%</strong>、變電站變壓器成長 <strong>116%</strong>。西門子能源電網科技積壓訂單約 <strong>490 億歐元</strong>，ABB 電氣化事業積壓訂單約 <strong>406 億美元</strong>。</p>
+  <p>約束的真實順序為：<strong>（1）輸配電設備 →（2）併網許可與排隊順位 →（3）合格的機電工程人力 →（4）發電本身</strong>。第四項實際上是最不緊的：天然氣機組 12–18 個月可部署，SMR 商轉仍需數年，再生能源受限於併網而非產能。</p>
+
+  <div class="call">
+    <span class="label">配置結論</span>
+    <p><strong>不要買電子（發電），要買「把電子送到機櫃」的能力</strong>——設備、工程、併網權。</p>
+  </div>
+
+  <h3>2.3 價值捕捉在哪裡</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>子環節</th><th class="nowrap">護城河</th><th>PE 可及性</th><th>說明</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Powered land</strong>（已取得併網容量的土地）</td><td class="nowrap">★★★★★</td><td><span class="pill p-pos">高</span></td><td>資本買不到排隊順位。「現在擁有電力，比擁有土地更重要」</td></tr>
+        <tr><td>變壓器／開關設備製造與<strong>維修翻新</strong></td><td class="nowrap">★★★★★</td><td><span class="pill p-pos">高</span></td><td>高度分散、多為家族企業，教科書級 buy-and-build</td></tr>
+        <tr><td>高／中壓電氣承包、變電站 EPC</td><td class="nowrap">★★★★☆</td><td><span class="pill p-pos">高</span></td><td>人力密集、在地化、訂單能見度 3–5 年</td></tr>
+        <tr><td>調試、測試、繼電保護服務</td><td class="nowrap">★★★★☆</td><td><span class="pill p-pos">高</span></td><td>輕資產、高毛利、經常性</td></tr>
+        <tr><td>表後（behind-the-meter）發電平台</td><td class="nowrap">★★★★☆</td><td>中高</td><td>燃氣機組、燃料電池、CHP；繞過併網排隊</td></tr>
+        <tr><td>電池儲能開發與電網服務</td><td class="nowrap">★★★☆☆</td><td>中</td><td>已相當擁擠，報酬被壓縮</td></tr>
+        <tr><td>大型 IPP／公用事業</td><td class="nowrap">★★☆☆☆</td><td><span class="pill p-crit">低</span></td><td>多為上市公司，估值已反映；PE 難有優勢</td></tr>
+        <tr><td>SMR／新核能</td><td class="nowrap">★★★☆☆</td><td><span class="pill p-crit">低</span></td><td>期限錯配嚴重，屬創投而非 buyout</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>大型 PPA 已成常態：Microsoft 與 Brookfield Renewable 簽訂 <strong>10.5 GW</strong>、Google 簽訂 <strong>3 GW</strong> 級協議。GW 級容量正直接向資產擁有者採購，代表<strong>擁有可交付容量的平台議價地位極強</strong>。</p>
+
+  <h3>2.4 交易類型與結構建議</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>交易類型</th><th>目標規模</th><th>目標報酬</th><th>結構要點</th></tr></thead>
+      <tbody>
+        <tr><td>電力設備製造併購平台</td><td class="nowrap">EV 3–8 億美元起</td><td class="nowrap">18–22% IRR<br>2.2–2.8x MOIC</td><td>5–7 家 add-on；重點在產能擴張 capex 與交期縮短</td></tr>
+        <tr><td>電氣工程服務整合</td><td class="nowrap">EV 1–5 億美元</td><td class="nowrap">20–25% IRR</td><td>人力留任為核心風險，需設計技師層級的股權計畫</td></tr>
+        <tr><td>Powered land／開發平台</td><td class="nowrap">專案股權</td><td class="nowrap">20–30% IRR</td><td>分階段投入，以取得併網許可為里程碑觸發</td></tr>
+        <tr><td>表後發電專案</td><td class="nowrap">專案融資</td><td class="nowrap">12–16%（合約化後）</td><td>需 take-or-pay 並取得母公司保證</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>2.5 風險</h3>
+  <ul>
+    <li><strong>需求集中</strong>：終端需求高度集中於少數超大規模業者，capex 放緩時訂單能見度可能在 2–3 季內劇烈修正。</li>
+    <li><strong>政策與社會許可</strong>：電價上漲已引發居民與州級監管反彈；用水在部分地區成為否決點。</li>
+    <li><strong>超額訂購</strong>：長交期導致開發商重複下單卡位，實際需求可能低於帳面積壓訂單。<strong>盡調必須驗證積壓訂單的可執行性與訂金比例。</strong></li>
+    <li><strong>原物料</strong>：銅、電工鋼片（GOES）供應緊張，需確認成本轉嫁條款。</li>
+  </ul>
+</section>
+
+<section id="s3">
+  <p class="eyebrow">03 — Layer 2</p>
+  <h2 class="sec">第二層 · 晶片：最高獲利，但 PE 幾乎進不去</h2>
+  <p class="sec-lede">本層的核心矛盾是「獲利最豐厚，但幾乎沒有可 LBO 的標的」。正確做法是站在份額中立的供應鏈上，而不是押注誰贏。</p>
+
+  <h3>3.1 市場結構</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>指標</th><th>數值</th><th>信心度</th></tr></thead>
+      <tbody>
+        <tr><td>2026 年全球半導體市場</td><td>約 <strong>9,750 億美元</strong>，YoY +25%+</td><td>中</td></tr>
+        <tr><td>記憶體區塊</td><td>約 +30%；2026 年規模上看 4,400 億美元</td><td>中</td></tr>
+        <tr><td>NVIDIA AI 加速器市占</td><td>目前約 80%，2026 年底可能降至約 75%</td><td>中</td></tr>
+        <tr><td>SK hynix 於 Rubin 平台 HBM4 市占</td><td>約 70%（UBS 預估）</td><td>中</td></tr>
+        <tr><td>TSMC CoWoS</td><td><strong>-S 與 -L 皆完全售罄</strong>；2026 年需求約 100 萬片，NVIDIA 鎖定約 60%，前三大客戶逾 85%</td><td>中</td></tr>
+        <tr><td>CoWoS 產能成長</td><td>約 80% CAGR，仍供不應求</td><td>中</td></tr>
+        <tr><td>NVIDIA FY27 Q2 市場預期營收</td><td>930–950 億美元（2026/8/26 公布）</td><td>高</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>3.2 三個瓶頸與份額戰</h3>
+  <p>三個瓶頸依序為：<strong>先進封裝（CoWoS）</strong>已完全售罄且擴產需 18–24 個月前置；<strong>HBM</strong> 積壓交期報導達 52 週；以及<strong>電力</strong>——即使晶片到位，沒有電也無法上線，這正是瓶頸下移的證據。</p>
+  <div class="call">
+    <p>超大規模業者的自研 ASIC 持續蠶食份額。對 PE 的意涵不是「押誰贏」，而是：<strong>無論誰贏，先進封裝、HBM、電源模組、散熱、測試、載板的需求都會增加。</strong>這才是 PE 應該站的位置——<strong>份額中立（share-agnostic）的供應鏈</strong>。</p>
+  </div>
+
+  <h3>3.3 繞道路徑</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>路徑</th><th>說明</th><th>典型規模</th></tr></thead>
+      <tbody>
+        <tr><td><strong>企業集團分拆（carve-out）</strong></td><td>大型工業／電子集團出售非核心的半導體零組件、材料事業</td><td class="nowrap">EV 2–10 億美元</td></tr>
+        <tr><td>半導體設備<strong>次系統</strong>供應商</td><td>真空、氣體輸送、精密機械加工、射頻電源、溫控</td><td class="nowrap">EV 1–5 億美元</td></tr>
+        <tr><td>特殊材料與化學品</td><td>光阻、CMP 研磨液、封裝基板材料、載板</td><td class="nowrap">EV 2–8 億美元</td></tr>
+        <tr><td>測試與封裝服務、二手設備翻新</td><td>高毛利、經常性</td><td class="nowrap">EV 1–3 億美元</td></tr>
+        <tr><td>晶圓再生、耗材、零件清洗</td><td>極度分散，適合 roll-up</td><td class="nowrap">EV 0.5–2 億美元</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="call">
+    <span class="label">週期警語</span>
+    <p>本層週期性極強。2026 年進場應假設<strong>進入的是週期高點</strong>，以「谷底 EBITDA」而非 LTM EBITDA 設定槓桿。建議淨槓桿不超過 <strong>3.5x 谷底 EBITDA</strong>。</p>
+  </div>
+
+  <h3>3.4 GPU 殘值與折舊：整個資本結構的核心假設</h3>
+  <p>這是本報告認為<strong>最被低估的系統性風險</strong>，且直接決定 L3 資產的估值。市場同時存在兩組矛盾訊號：</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th>支持殘值堅挺</th><th>支持殘值崩跌</th></tr></thead>
+      <tbody>
+        <tr><td>H100 一年期租賃指數 2025/5–2026/5 上漲約 <strong>36%</strong>（$1.95 → $2.65／GPU-hr）</td><td>H100 隨選價由 2024 年底約 $8/hr 跌至 2026 年中約 <strong>$2.53/hr</strong>，現貨低至 $1.43</td></tr>
+        <tr><td>CoreWeave 表示已簽出延伸至 2029 年的 A100 合約，2020 年世代 GPU 仍可獲利</td><td>二手 H100 由高峰 $25–30k 跌至 <strong>$15–20k</strong>，市場預期 2026 下半年進一步至 $10–15k</td></tr>
+        <tr><td>電力短缺使舊世代 GPU 因「已併網」而保有價值</td><td>Blackwell 世代不會享有 Hopper 目前因缺電而支撐的殘值</td></tr>
+        <tr><td>NVIDIA 動員逾 5,000 億美元第三方資本，並提供最高約 25% 殘值支撐</td><td>市場人士指控超大規模業者藉延長折舊年限，於 2026–2028 低估折舊達 <strong>1,760 億美元</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="call">
+    <span class="label">分析師判斷</span>
+    <p>兩者可同時為真。目前的殘值堅挺<strong>主要來自電力短缺（L1 瓶頸），而非晶片本身的耐久性</strong>。一旦 L1 瓶頸鬆動（約 2027–28 年新增併網容量大量到位），舊世代 GPU 的殘值支撐將快速消失。</p>
+    <p><strong>行動指引：</strong>任何涉及 GPU 資產的投資（neocloud 股權、GPU 抵押貸款、含 IT 設備的資料中心 sale-leaseback），<strong>必須以「殘值歸零」情境測試</strong>，且不得將投資回收依賴於第 4 年之後的殘值。</p>
+  </div>
+</section>
+
+<section id="s4">
+  <p class="eyebrow">04 — Layer 3</p>
+  <h2 class="sec">第三層 · 基礎設施：私募資本的主戰場</h2>
+  <p class="sec-lede">空置率 1.4% 不是「租得掉」的問題，而是「沒有東西可租」。市場已從需求驅動轉為供給受限——價值歸屬於能夠交付新產能的人，而非持有既有產能的人。</p>
+
+  <h3>4.1 供需失衡的量化</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>指標</th><th>數值</th><th>來源／信心度</th></tr></thead>
+      <tbody>
+        <tr><td>美國主要市場資料中心空置率</td><td>2025 年底降至歷史新低 <strong>1.4%</strong></td><td>JLL／高</td></tr>
+        <tr><td>北維吉尼亞空置率</td><td><strong>0.5%</strong>，僅剩 21.5 MW 可用</td><td>CBRE／高</td></tr>
+        <tr><td>2026 年交付產能的預租比例</td><td><strong>96% 已預先承租</strong></td><td>JLL／高</td></tr>
+        <tr><td>2026 年全球資料中心 capex</td><td>逼近 <strong>1 兆美元</strong></td><td>Dell'Oro／中高</td></tr>
+        <tr><td>2030 年全球資料中心 capex</td><td><strong>1.7 兆美元</strong></td><td>Dell'Oro／中</td></tr>
+        <tr><td>四大超大規模業者 2026 年資料中心 capex</td><td>合計近 <strong>6,000 億美元</strong></td><td>Dell'Oro／中高</td></tr>
+        <tr><td>五大超大規模業者 2026／2027 capex 共識</td><td>約 <strong>6,900 億／8,700 億美元</strong>（年初約 4,800 億）</td><td>賣方共識／中</td></tr>
+        <tr><td>capex 占營運現金流比重</td><td>2026–27 年約 <strong>94%</strong>（2023 年僅 40%）</td><td>賣方分析／中</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>值得警惕的反向訊號：<strong>2026 年在建資料中心數量預期不會創新高</strong>——大量專案卡在規劃階段，受阻於許可、分區與電力取得。這再次確認瓶頸在 L1 而非 L3 本身。</p>
+
+  <h3>4.2 三種資產型態與報酬</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>型態</th><th class="nowrap">資本化率<br>（JLL Q1 2026）</th><th class="nowrap">建置成本</th><th>風險特徵</th><th>PE 適配度</th></tr></thead>
+      <tbody>
+        <tr><td>Hyperscale 穩定期資產</td><td class="num">5.5–6.5%</td><td>—</td><td>類債券，交易對手集中</td><td>Core infra／保險資金</td></tr>
+        <tr><td>Colocation</td><td class="num">6.0–7.0%</td><td>—</td><td>客戶分散但 churn 較高</td><td>Core-plus</td></tr>
+        <tr><td><strong>Powered shell</strong></td><td class="num"><strong>7.0–8.0%</strong></td><td class="nowrap">$11–14M／MW</td><td>不承擔 IT 折舊風險</td><td><span class="pill p-pos">★ 最佳風險調整報酬</span></td></tr>
+        <tr><td>AI 最佳化（液冷、含 IT）</td><td class="num">—</td><td class="nowrap"><strong>$15–20M／MW</strong></td><td>承擔 GPU 世代風險</td><td>僅在合約完全覆蓋下可行</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>融資條件（2026）：已簽署租約的 hyperscale 專案 LTV 可達殼體成本的 65–70%；一般條件為 LTV 55–70%、期限 10–25 年、固定利率約 5% 中段至 7% 低段，依租戶信用而定。</p>
+  <div class="call pos">
+    <span class="label">切入點</span>
+    <p><strong>Powered shell 是本層風險調整後最佳的切入點。</strong>它捕捉了 L1 瓶頸（電力）的稀缺性溢價，卻不承擔 L2 的技術折舊風險，而資本化率反而最高——這是市場定價的錯置。</p>
+  </div>
+
+  <h3>4.3 單位經濟學：1 GW 全鏈模型</h3>
+  <p>以下為<strong>分析師自建模型</strong>，用以檢驗整個 AI 基礎設施投資命題的償債能力。所有假設均已揭露，請自行調整。</p>
+
+  <div class="tw">
+    <table>
+      <caption>模型假設</caption>
+      <thead><tr><th>項目</th><th>假設值</th><th>依據</th></tr></thead>
+      <tbody>
+        <tr><td>IT 關鍵負載</td><td class="num">1,000 MW</td><td>—</td></tr>
+        <tr><td>每 GPU 全設施功耗（含網通、儲存、PUE 1.15）</td><td class="num">2.0 kW</td><td>NVL72 機櫃約 120–140 kW／72 GPU 推算</td></tr>
+        <tr><td>GPU 數量</td><td class="num">500,000 顆</td><td>1,000,000 kW ÷ 2.0 kW</td></tr>
+        <tr><td>GPU 系統單價</td><td class="num">$40,000／顆</td><td>NVL72 機櫃約 $3M／72 顆推算</td></tr>
+        <tr><td>資料中心殼體＋機電（液冷）</td><td class="num">$15M／MW</td><td>JLL／產業區間 $15–20M</td></tr>
+        <tr><td>利用率</td><td class="num">85%</td><td>合約型負載</td></tr>
+        <tr><td>電價</td><td class="num">$0.07／kWh</td><td>美國大型工業用戶區間</td></tr>
+        <tr><td>GPU 有效壽命</td><td class="num">5 年，殘值 0</td><td>保守假設</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tw">
+    <table>
+      <caption>資本支出與穩定年損益</caption>
+      <thead><tr><th>項目</th><th class="num">金額</th><th>項目</th><th class="num">金額</th></tr></thead>
+      <tbody>
+        <tr><td>GPU 系統 500k × $40k</td><td class="num">$20.0bn</td><td>營收 @ $3.50／GPU-hr</td><td class="num">$13.0bn</td></tr>
+        <tr><td>網通／儲存增額（+10%）</td><td class="num">$2.0bn</td><td>電費</td><td class="num">−$0.60bn</td></tr>
+        <tr><td>殼體＋機電 1,000 MW × $15M</td><td class="num">$15.0bn</td><td>O&amp;M／人力／保險／SG&amp;A</td><td class="num">−$0.60bn</td></tr>
+        <tr><td><strong>資本支出合計</strong></td><td class="num"><strong>約 $37.0bn／GW</strong></td><td><strong>EBITDA</strong></td><td class="num"><strong>$11.8bn</strong></td></tr>
+        <tr><td>年 GPU-hours</td><td class="num">37.2 億</td><td>折舊（GPU 5 年＋建物 20 年）</td><td class="num">−$5.15bn</td></tr>
+        <tr><td>—</td><td class="num">—</td><td><strong>EBIT</strong></td><td class="num"><strong>$6.65bn</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tw">
+    <table>
+      <caption>報酬敏感度 — 5 年、殘值歸零、未槓桿</caption>
+      <thead><tr><th>合約單價（$／GPU-hr）</th><th class="num">年營收</th><th class="num">年 EBITDA</th><th class="num">簡單回收期</th><th class="num">未槓桿 IRR</th></tr></thead>
+      <tbody>
+        <tr><td>$4.50</td><td class="num">$16.8bn</td><td class="num">$15.5bn</td><td class="num">2.4 年</td><td class="num"><strong>約 31%</strong></td></tr>
+        <tr><td><strong>$3.50（基準）</strong></td><td class="num"><strong>$13.0bn</strong></td><td class="num"><strong>$11.8bn</strong></td><td class="num"><strong>3.1 年</strong></td><td class="num"><strong>約 18%</strong></td></tr>
+        <tr><td>$3.00</td><td class="num">$11.2bn</td><td class="num">$10.0bn</td><td class="num">3.7 年</td><td class="num">約 11%</td></tr>
+        <tr><td>$2.50</td><td class="num">$9.3bn</td><td class="num">$8.1bn</td><td class="num">4.6 年</td><td class="num"><strong>約 3%</strong></td></tr>
+        <tr><td>$2.31（損益兩平）</td><td class="num">$8.6bn</td><td class="num">$7.4bn</td><td class="num">5.0 年</td><td class="num"><strong>0%</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure>
+    <div class="figbox">
+      <svg viewBox="0 0 720 322" role="img" aria-label="1GW 資料中心未槓桿 IRR 對 GPU 合約單價的敏感度：每小時 4.50 美元時約 31%，3.50 美元時約 18%，3.00 美元時約 11%，2.50 美元時約 3%，2.31 美元為損益兩平 0%。L3 報酬門檻 18% 的位置顯示只有 3.50 美元以上的情境能達標。" style="min-width:660px">
+        <!-- gridlines -->
+        <line x1="248.6" y1="44" x2="248.6" y2="256" stroke="currentColor" stroke-opacity=".12"/>
+        <line x1="397.1" y1="44" x2="397.1" y2="256" stroke="currentColor" stroke-opacity=".12"/>
+        <line x1="545.7" y1="44" x2="545.7" y2="256" stroke="currentColor" stroke-opacity=".12"/>
+        <!-- hurdle -->
+        <line x1="367.4" y1="38" x2="367.4" y2="256" stroke="var(--verdigris)" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <text x="373" y="34" font-size="11.5" fill="var(--verdigris)" font-weight="700">L3 報酬門檻 18%</text>
+        <!-- baseline -->
+        <line x1="100" y1="44" x2="100" y2="256" stroke="currentColor" stroke-opacity=".55" stroke-width="1.5"/>
+
+        <!-- bars -->
+        <path d="M100,54 h456.6 a4,4 0 0 1 4,4 v20 a4,4 0 0 1 -4,4 H100 Z" fill="var(--bar-1)"/>
+        <path d="M100,96 h263.4 a4,4 0 0 1 4,4 v20 a4,4 0 0 1 -4,4 H100 Z" fill="var(--bar-2)"/>
+        <path d="M100,138 h159.4 a4,4 0 0 1 4,4 v20 a4,4 0 0 1 -4,4 H100 Z" fill="var(--bar-3)"/>
+        <path d="M100,180 h40.6 a4,4 0 0 1 4,4 v20 a4,4 0 0 1 -4,4 H100 Z" fill="var(--bar-4)"/>
+        <circle cx="102" cy="236" r="4" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.5"/>
+
+        <!-- row labels -->
+        <text x="86" y="73" font-size="12.5" fill="currentColor" text-anchor="end" font-variant-numeric="tabular-nums">$4.50</text>
+        <text x="86" y="115" font-size="12.5" fill="currentColor" text-anchor="end" font-weight="700" font-variant-numeric="tabular-nums">$3.50</text>
+        <text x="86" y="157" font-size="12.5" fill="currentColor" text-anchor="end" font-variant-numeric="tabular-nums">$3.00</text>
+        <text x="86" y="199" font-size="12.5" fill="currentColor" text-anchor="end" font-variant-numeric="tabular-nums">$2.50</text>
+        <text x="86" y="241" font-size="12.5" fill="currentColor" text-anchor="end" font-variant-numeric="tabular-nums">$2.31</text>
+
+        <!-- value labels -->
+        <text x="571" y="73" font-size="12.5" fill="currentColor" font-weight="700" font-variant-numeric="tabular-nums">31%</text>
+        <text x="384" y="115" font-size="12.5" fill="currentColor" font-weight="700" font-variant-numeric="tabular-nums">18%　基準情境</text>
+        <text x="274" y="157" font-size="12.5" fill="currentColor" font-variant-numeric="tabular-nums">11%</text>
+        <text x="155" y="199" font-size="12.5" fill="currentColor" font-variant-numeric="tabular-nums">3%</text>
+        <text x="116" y="241" font-size="12.5" fill="currentColor" font-variant-numeric="tabular-nums">0%　損益兩平</text>
+
+        <!-- axis -->
+        <text x="100" y="276" font-size="11" fill="currentColor" opacity=".6" text-anchor="middle">0%</text>
+        <text x="248.6" y="276" font-size="11" fill="currentColor" opacity=".6" text-anchor="middle">10%</text>
+        <text x="397.1" y="276" font-size="11" fill="currentColor" opacity=".6" text-anchor="middle">20%</text>
+        <text x="545.7" y="276" font-size="11" fill="currentColor" opacity=".6" text-anchor="middle">30%</text>
+        <text x="360" y="302" font-size="11" fill="currentColor" opacity=".6" text-anchor="middle">未槓桿 IRR（5 年，殘值歸零）</text>
+        <text x="16" y="34" font-size="11" fill="currentColor" opacity=".6">合約單價</text>
+      </svg>
+    </div>
+    <figcaption><b>圖 3｜單價是唯一真正重要的變數。</b>單價下跌 29%（$3.50 → $2.50），未槓桿 IRR 從 18% 崩至 3%。損益兩平點約在 <b>$2.31／GPU-hr</b>；對照現況，H100 一年期合約約 $2.65／hr，而隨選價已跌至約 $2.53、現貨低至 $1.43。<b>合約價與現貨價之間的價差，就是這個資產類別的整體安全邊際。</b></figcaption>
+  </figure>
+
+  <div class="call">
+    <span class="label">三個必須被記住的結論</span>
+    <p><strong>一、</strong>單價是唯一真正重要的變數，這不是一個有安全邊際的資產類別。<br>
+    <strong>二、</strong>損益兩平點約在 $2.31／GPU-hr，已逼近目前的現貨價區間。<br>
+    <strong>三、</strong>因此 PE 在本層唯一可承作的形式是<strong>合約完全覆蓋</strong>。未簽約的投機性產能（merchant capacity）在此報酬結構下不具風險調整合理性。</p>
+    <p><strong>監控指引：</strong>把「GPU 一年期合約價 vs 隨選價的價差」列為投資組合的<strong>首要領先指標</strong>。價差收斂＝供給趕上需求＝上述模型全面失效。</p>
+  </div>
+
+  <h3>4.4 Neocloud：中間層，也是最脆弱的一環</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>觀察</th><th>數據</th></tr></thead>
+      <tbody>
+        <tr><td>CoreWeave 合約積壓（backlog）</td><td>2026 年 Q2 約 <strong>$1,290 億</strong>，六週內增加 $296 億；先前公布約 $1,040 億</td></tr>
+        <tr><td>對照市值</td><td>約 $590 億（同期）</td></tr>
+        <tr><td>GPU 抵押融資</td><td>已完成 $26 億 GPU 抵押貸款</td></tr>
+        <tr><td>市場爭議焦點</td><td>「營收爬坡能否追上近千億美元的積壓訂單」為多空核心辯論</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Backlog 是訂單，不是營收，更不是現金流。</strong>其品質取決於三件事，必須在盡調中逐一驗證：<strong>（1）交付能力</strong>——能否取得電力與機櫃如期上線？<strong>（2）交易對手信用</strong>——客戶是投資等級的超大規模業者，還是尚未獲利的 AI 實驗室？<strong>（3）合約條款</strong>——是否為 take-or-pay？有無母公司保證？</p>
+  <div class="call">
+    <span class="label">抵押品設計的基本錯誤</span>
+    <p>不建議在 neocloud 承作股權。若要參與，<strong>債權是唯一合理的位置</strong>，且必須要求 GPU 以外的抵押（不動產、電力合約、母公司保證）——因為 GPU 抵押品的價值與借款人的違約情境<strong>高度正相關</strong>：產業下行時，GPU 殘值與 neocloud 償債能力同時惡化。這個錯誤在本輪普遍存在。</p>
+  </div>
+
+  <h3>4.5 「無聊的」高報酬區：PE 真正的甜蜜點</h3>
+  <p>以下子產業的共同特徵：<strong>分散、家族經營、真實 EBITDA、5–10 年需求能見度、可承載債務、不受 GPU 世代更替影響</strong>。這是私募基金相對於公開市場與創投的結構性優勢區。</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th>子產業</th><th>為何現在</th><th class="nowrap">典型 EV</th><th class="nowrap">進場倍數</th><th>整合邏輯</th></tr></thead>
+      <tbody>
+        <tr><td>液冷元件（CDU、分歧管、快接頭、冷板）</td><td>機櫃密度朝 200 kW 演進，風冷已不可行</td><td class="nowrap">$50M–500M</td><td class="nowrap">8–12x</td><td>技術＋產能，跨區擴張</td></tr>
+        <tr><td>資料中心機電施工（MEP）</td><td>人力瓶頸、在地化、訂單能見度長</td><td class="nowrap">$100M–800M</td><td class="nowrap">6–9x</td><td>區域併購、跨市場複製</td></tr>
+        <tr><td>模組化／預製機電機組（skid）</td><td>縮短工期是客戶最大痛點</td><td class="nowrap">$50M–400M</td><td class="nowrap">9–13x</td><td>產能＋設計標準化</td></tr>
+        <tr><td>資料中心運維與駐廠服務</td><td>輕資產、經常性、隨裝置容量線性成長</td><td class="nowrap">$50M–300M</td><td class="nowrap">8–11x</td><td>人力平台，跨客戶擴張</td></tr>
+        <tr><td>配電內部設備（busway、PDU、UPS、BBU）</td><td>密度提升帶動規格升級</td><td class="nowrap">$100M–600M</td><td class="nowrap">9–12x</td><td>產品線互補</td></tr>
+        <tr><td>結構化布線與光纖施工</td><td>每 MW 的布線量隨密度上升</td><td class="nowrap">$30M–200M</td><td class="nowrap">6–9x</td><td>高度分散，roll-up 首選</td></tr>
+        <tr><td>園區間／都會光纖</td><td>AI 訓練叢集跨園區化</td><td class="nowrap">$100M–1B</td><td class="nowrap">12–16x</td><td>路由稀缺性</td></tr>
+        <tr><td>調試、測試與認證</td><td>法規與保險要求上升</td><td class="nowrap">$30M–150M</td><td class="nowrap">9–12x</td><td>執照與人才平台</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="call pos">
+    <span class="label">本報告最務實的一項建議</span>
+    <p>與其在擁擠的資料中心平台競標中付出 5.5% 資本化率，不如在上述 <strong>6–12x EBITDA</strong> 的工業服務資產上，用同一個 AI 需求主題賺取兩倍以上的風險調整報酬。</p>
+  </div>
+
+  <h3>4.6 風險</h3>
+  <ul>
+    <li><strong>人力</strong>：機電技師短缺可能直接限制產能交付並推升成本。盡調必須量化技師流失率與加班比率。</li>
+    <li><strong>客戶集中</strong>：多數標的前三大客戶占比可能超過 50%，需以此設定槓桿與 earn-out。</li>
+    <li><strong>週期同步性</strong>：本層所有子產業對同一個變數（超大規模 capex）敏感，組合內看似分散、實則同一因子。</li>
+    <li><strong>高點進場</strong>：2026 年為需求高峰，需以正常化利潤率而非高峰利潤率定價。</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <p class="eyebrow">05 — Layer 4</p>
+  <h2 class="sec">第四層 · 模型：對私募基金而言，這是應該迴避的一層</h2>
+  <p class="sec-lede">營收高速成長、估值高速膨脹、單位價格高速下跌、資本消耗高速擴大。四件事同時發生，對創投是機會，對收購型基金是結構性不適配。</p>
+
+  <h3>5.1 格局</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>指標</th><th>數值</th><th>信心度</th></tr></thead>
+      <tbody>
+        <tr><td>Anthropic 估值</td><td>2026 年 5 月最新一輪逼近 1 兆美元，超越 OpenAI 成為最有價值的 AI 新創（CNBC）</td><td><span class="pill p-pos">高</span></td></tr>
+        <tr><td>OpenAI 融資</td><td>2026 年 3 月完成約 1,220 億美元募資，投後估值約 8,520 億美元</td><td><span class="pill p-warn">中低</span></td></tr>
+        <tr><td>兩者營收級距</td><td>Anthropic 約 $45bn、OpenAI 約 $33bn 年化營收（2026 年 5 月）</td><td><span class="pill p-crit">低</span></td></tr>
+        <tr><td>同級推理成本</td><td>2025 年初約 $0.06／千 token → 2026 年中約 $0.006，<strong>約 10 倍下降</strong></td><td><span class="pill p-warn">中</span></td></tr>
+        <tr><td>各家平均每百萬 token 成本</td><td>一年內由約 $10 降至約 $2.50</td><td><span class="pill p-warn">中</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>請注意：</strong>本層私有公司的財務數字來自二手彙整平台，彼此矛盾且無法查證。本報告<strong>僅使用其方向性訊號，不使用其絕對值</strong>。</p>
+
+  <h3>5.2 為何不適合私募基金</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>問題</th><th>說明</th></tr></thead>
+      <tbody>
+        <tr><td><strong>無法承載債務</strong></td><td>現金流為負、資產無殘值、營收合約性低 → 無 LBO 可能</td></tr>
+        <tr><td><strong>無法控股</strong></td><td>標的具戰略性，創辦人與策略投資人（雲端業者）掌握控制權</td></tr>
+        <tr><td><strong>無法退出</strong></td><td>依賴 IPO 窗口或更大一輪私募；一般基金期限與之錯配</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>5.3 例外路徑</h3>
+  <p>若 LP 要求 AI 前沿曝險，以下為可接受形式，且應限制在總授權的 <strong>5% 以內</strong>：</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th>路徑</th><th>結構</th><th>理由</th></tr></thead>
+      <tbody>
+        <tr><td><strong>次級市場折價承接</strong></td><td>向早期員工／早期基金以 20–40% 折價買入</td><td>進場價格提供部分安全邊際</td></tr>
+        <tr><td><strong>結構化優先股</strong></td><td>具清算優先權、棘輪、下檔保護</td><td>把「選擇權」變成「有保護的選擇權」</td></tr>
+        <tr><td><strong>GP stake</strong></td><td>投資專注 AI 的頂級創投 GP</td><td>取得資訊流與交易流，不承擔單一標的風險</td></tr>
+        <tr><td><strong>模型層的「鎬與鏟」</strong></td><td>資料標註、評測（eval）、推論最佳化、可觀測性、模型路由</td><td>L4 的供應商，具真實 B2B 現金流，<strong>可 LBO</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="call pos">
+    <span class="label">本節核心建議</span>
+    <p>不要投資模型，投資<strong>服務模型公司的基礎設施軟體與服務</strong>。這些公司享有 L4 的成長率，卻具備 PE 需要的財務特徵。</p>
+  </div>
+  <p><strong>風險提醒：</strong>贏家通吃與商品化兩種結局都對直接投資人不利——輸家歸零，贏家的估值已在私募市場被完全定價。此外，模型商是資料中心的最大租戶之一，同時又接受晶片商與雲端業者的投資與信用支持；這條循環一旦反轉，會<strong>同時</strong>打擊 L2、L3 與 L4。</p>
+</section>
+
+<section id="s6">
+  <p class="eyebrow">06 — Layer 5</p>
+  <h2 class="sec">第五層 · 應用：價值實現處，也是私募基金最被低估的機會</h2>
+  <p class="sec-lede">企業預期 agentic AI 帶來 171% 報酬，但只有 39% 能在損益表上證明它。這個落差不代表 AI 無效，而代表多數企業缺乏把技術轉換成組織與流程變革的執行能力——那正是私募基金的核心能力。</p>
+
+  <h3>6.1 規模與「兌現落差」</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>指標</th><th>數值</th><th>來源／信心度</th></tr></thead>
+      <tbody>
+        <tr><td>AI agent 軟體支出</td><td>2026 年 <strong>2,065 億美元</strong> → 2027 年 <strong>3,763 億美元</strong>（+82%）</td><td>Gartner／中高</td></tr>
+        <tr><td>企業 GenAI 支出</td><td>2024 年 $11.5bn → 2025 年 $37bn（應用 $19bn／基礎設施 $18bn）</td><td>產業彙整／中</td></tr>
+        <tr><td>垂直 AI 支出</td><td>2025 年增至 $3.5bn（醫療 $1.5bn、法律 $0.65bn 為前二大）</td><td>產業彙整／中</td></tr>
+        <tr><td>垂直 AI agent 成長率</td><td>至 2030 年 CAGR <strong>62.7%</strong></td><td>市調／中低</td></tr>
+        <tr><td>LLM 原生垂直 AI 公司</td><td>年增約 <strong>400%</strong>、毛利率約 <strong>65%</strong></td><td>Bessemer／中</td></tr>
+        <tr><td>具任務型 agent 的企業應用比例</td><td>2026 年達 <strong>40%</strong>（先前 &lt;5%）</td><td>Gartner／中</td></tr>
+        <tr><td>企業預期 agentic AI 報酬率</td><td>平均 <strong>171%</strong>（美國 192%）</td><td>調查／中低</td></tr>
+        <tr><td><strong>實際能歸因出 EBIT 影響的企業比例</strong></td><td><strong>僅 39%</strong></td><td>調查／中</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="call pos">
+    <p><strong>最後兩列的落差，就是這一層的全部投資命題。</strong>控股、換管理層、重組流程、以現金流為導向強制執行——這是私募基金在五層中<strong>唯一擁有真正 alpha 的位置</strong>。</p>
+  </div>
+
+  <h3>6.2 模式 A：垂直 AI 併購平台</h3>
+  <p>在醫療營收循環管理、法律、保險理賠、會計稅務、供應鏈文件處理等高文件密度垂直領域，收購具資料與客戶關係的既有廠商，注入 AI 能力。進場 8–12x EBITDA；具 AI 原生營收占比後，可望取得顯著倍數擴張。<strong>關鍵：買資料與通路，不買模型。</strong></p>
+
+  <h3>6.3 模式 B：Services-as-Software — 本報告的首選</h3>
+  <div class="call">
+    <span class="label">策略定義</span>
+    <p>以 <strong>6–10x EBITDA</strong> 收購<strong>勞力密集的專業服務業</strong>（BPO、後台處理、會計事務所、理賠公司、MSP、醫療帳務、翻譯與本地化、法遵作業），以 AI 重寫其成本結構，將人力成本降低 20–40%，使 EBITDA 利潤率由 12–18% 提升至 25–35%。</p>
+  </div>
+  <div class="tw">
+    <table>
+      <thead><tr><th>維度</th><th>Services-as-Software</th><th>直接投資 AI 軟體</th></tr></thead>
+      <tbody>
+        <tr><td>進場倍數</td><td><span class="pill p-pos">6–10x EBITDA</span></td><td>15–30x ARR</td></tr>
+        <tr><td>現金流</td><td>第一天即為正</td><td>多為負</td></tr>
+        <tr><td>債務承載</td><td>可（3.5–4.5x）</td><td>幾乎不可</td></tr>
+        <tr><td>價值創造來源</td><td><strong>營運改善（可控）</strong></td><td>營收成長（不可控）</td></tr>
+        <tr><td>AI 失敗時的下檔</td><td>仍是一家正常的服務公司</td><td>歸零風險</td></tr>
+        <tr><td>倍數擴張潛力</td><td>有（利潤率結構性提升）</td><td>已在進場價反映</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>這是一個<strong>「AI 賦能」而非「AI 押注」</strong>的策略——下檔由既有現金流保護，上檔由 AI 帶來的利潤率結構性提升驅動。</p>
+
+  <h3>6.4 模式 C：實體 AI（Physical AI）— 選擇權配置</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>指標</th><th>數值</th></tr></thead>
+      <tbody>
+        <tr><td>人形機器人新創 2026 年募資</td><td><strong>$86 億</strong>，達 2025 全年的 1.8 倍</td></tr>
+        <tr><td>累計人形機器人投資（至 2030）</td><td>Goldman Sachs 預估超過 <strong>$500 億</strong></td></tr>
+        <tr><td>2026 年 YTD 交易結構</td><td>後續輪佔 92% 交易數、94.2% 金額</td></tr>
+        <tr><td>產業驗證訊號</td><td>BMW 於南卡州廠導入 Figure 03；Tesla 於 Fremont 啟動 Optimus Gen 3 量產；NEURA Robotics 完成最高 $14 億 C 輪</td></tr>
+        <tr><td>平台化</td><td>NVIDIA GTC 2026 宣布 FANUC、ABB 工業機器人採用其運算平台；與 Uber 在洛杉磯推出自駕服務</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>PE 定位建議：</strong>不投資人形機器人本體（創投賽道、贏家未定），而是投資<strong>機器人供應鏈中已有真實營收的零組件與整合服務</strong>——諧波減速機、力矩感測、精密加工、系統整合商、工廠自動化承包商。這些在機器人熱潮兌現前就已具備獨立的商業合理性。</p>
+
+  <h3>6.5 防守面：你現有的投資組合正在被重新定價</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>指標</th><th>數值</th><th>來源</th></tr></thead>
+      <tbody>
+        <tr><td>軟體收購中位數倍數</td><td>2021 年 <strong>6.4x</strong> → 2022 年 5.8x → 2026 年 <strong>3.2x</strong></td><td>S&amp;P Global</td></tr>
+        <tr><td>退出環境</td><td>2026 年退出積壓創紀錄；IPO 窗口窄；GP 大量轉向接續基金與次級市場</td><td>S&amp;P Global、PwC</td></tr>
+        <tr><td>買方新增盡調工作流</td><td>「AI 風險」已成獨立工作流，核心提問：<strong>「一個 AI agent 能否複製這個產品的核心功能？」</strong></td><td>PwC</td></tr>
+        <tr><td>PE 自身的 AI 採用</td><td>56% 用於盡調與估值、53% 用於交易來源；17% 回報建模效率提升逾 25%</td><td>KPMG</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="call">
+    <span class="label">未來 90 天行動建議</span>
+    <p><strong>1.</strong> 對<strong>全部</strong>軟體與資訊服務投資組合公司執行「AI 可替代性壓力測試」，分級為：被 AI 增強／中性／被 AI 取代。<br>
+    <strong>2.</strong> 對「被取代」級資產<strong>立即啟動退出程序</strong>——接受折價優於接受 2028 年的歸零。<br>
+    <strong>3.</strong> 對「被增強」級資產加速 AI 導入，以在退出時證明利潤率結構性提升；這是目前買方唯一願意給予倍數溢價的敘事。<br>
+    <strong>4.</strong> 重新檢視所有 2019–2021 年以峰值倍數收購的資產，誠實承認估值缺口不會靠等待收斂。</p>
+  </div>
+  <p><strong>本層風險：</strong>企業變革速度是最大變數，利潤率提升可能延後 12–24 個月；人力削減在部分司法管轄區面臨法規與工會阻力；若成本下降，客戶會要求分享節省（建議假設節省的 30–40% 需回饋客戶）；底層模型漲價或政策變動會直接壓縮應用層毛利，應要求多模型架構與可切換性。</p>
+</section>
+
+<section id="s7">
+  <p class="eyebrow">07 — Cross-cutting</p>
+  <h2 class="sec">橫向主題：跨越五層的系統性議題</h2>
+
+  <h3>7.1 融資結構與循環性風險 — 本輪循環的最大單一風險</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>觀察</th><th>數據</th><th>來源</th></tr></thead>
+      <tbody>
+        <tr><td>超大規模業者指數合格新債發行</td><td>年初至今約 <strong>$1,360 億</strong>，已超過 2025 全年</td><td>Man Group</td></tr>
+        <tr><td>資料中心相關 IG＋HY 發行</td><td>另約 <strong>$580 億</strong></td><td>Man Group</td></tr>
+        <tr><td>capex 占營運現金流</td><td>2026–27 年約 <strong>94%</strong>（2023 年 40%）</td><td>賣方分析</td></tr>
+        <tr><td>2030 年 AI 相關資產帳面值</td><td>約 <strong>$2 兆</strong>，年折舊費用約 <strong>$4,000 億</strong></td><td>賣方推估</td></tr>
+        <tr><td>單一公司折舊放大範例</td><td>Alphabet 折舊由 2025 年 $211 億 → 2029 年約 $780 億</td><td>賣方推估</td></tr>
+        <tr><td>信用市場表現</td><td>五家超大規模業者中有四家的信用利差表現落後大盤</td><td>Man Group</td></tr>
+        <tr><td>表外槓桿</td><td>BIS 警示部分 AI 融資結構可能將槓桿移出表外；獨立研究估計相關承諾約 <strong>$1.65 兆</strong></td><td>BIS／獨立研究<span class="pill p-crit">信心度低</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>循環性的具體型態：</strong>晶片商投資／貸款給雲端業者與 AI 實驗室 → 後者以該資金購買晶片與租用產能 → 產生的「營收」再支撐前者的估值與再投資。PIMCO 與 Man Group 均指出，這使得<strong>難以分辨需求是真實的、還是自我強化的</strong>。</p>
+  <div class="call">
+    <span class="label">換租測試 · Re-tenanting Test</span>
+    <p>本報告不預測崩盤。但任何 AI 相關的私募投資，都必須通過以下測試：</p>
+    <p><strong>假設現有交易對手在第 3 年消失，這項資產在租金下降 40%、且需要 12 個月空租期的情況下，是否仍能償付債務？</strong></p>
+    <p>通過 → 這是基礎設施投資。<br>未通過 → 這是對超大規模業者 capex 的槓桿押注，應以創投而非 infra 的定價與規模承作。</p>
+  </div>
+  <p>同時建議：追蹤<strong>客戶的</strong>折舊年限假設變動（延長折舊年限＝獲利品質下降的早期訊號）；避免抵押品與違約情境正相關的結構；在債務條款中要求交易對手集中度的維持性契約。</p>
+
+  <h3>7.2 地緣政治與供應鏈</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>議題</th><th>現況（2026）</th></tr></thead>
+      <tbody>
+        <tr><td>對中出口管制</td><td>2026 年初美國核准 NVIDIA H200 在附條件下許可輸中，引發華府辯論</td></tr>
+        <tr><td>立法動向</td><td>SAFE Chips Act、Comprehensive Outbound Investment Security Act 等提案，將同時收緊出口與<strong>對外投資</strong>審查</td></tr>
+        <tr><td>執法</td><td>檢方起訴涉嫌走私約 $25 億 Supermicro 伺服器（含受管制 GPU）至中國買家，其中至少 $5.1 億已送達</td></tr>
+        <tr><td>中國自主化</td><td>2026 年 3 月報導華虹集團旗下上海華力微電子準備 7nm 產能，可能打破中芯的先進製程獨占</td></tr>
+        <tr><td>台灣集中風險</td><td>全球先進製程與先進封裝高度集中於台灣；產業邏輯由「全球化效率」轉向「地緣安全」</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>三項具體意涵：（1）</strong>對外投資審查將直接影響交易可行性——涉及半導體、AI、量子的跨境交易須在 LOI 階段納入法遵評估，並在 SPA 中設計監管未過的終止機制。<strong>（2）</strong>「地緣安全溢價」是真實的估值因子，位於美、日、歐境內的產能溢價可望持續擴大。<strong>（3）</strong>供應鏈「去單點化」本身就是可投資主題——提供第二來源、產能備援、庫存緩衝的公司，需求正結構性上升。</p>
+
+  <h3>7.3 主權 AI：新的資金池，也是新的競爭者</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>地區</th><th>承諾與專案</th></tr></thead>
+      <tbody>
+        <tr><td>全球主權投資人</td><td>2025 年於 AI 與數位基礎設施投入 <strong>$660 億</strong>；其中 Mubadala 達 $129 億</td></tr>
+        <tr><td>波灣（GCC）</td><td>未來五年承諾合計超過 <strong>$2,000 億</strong>；沙烏地 HUMAIN 約 $1,000 億、11 座資料中心、合計 2.2 GW</td></tr>
+        <tr><td>Stargate UAE</td><td>目標 1 GW，首期 200 MW 於 2026 年上線（G42 與 OpenAI、Oracle、NVIDIA、Cisco、SoftBank 合作）</td></tr>
+        <tr><td>法國–UAE</td><td>於法國境內共建 1 GW AI 園區</td></tr>
+        <tr><td>日本</td><td>Microsoft 承諾 2026–2029 年在日本投入 $100 億</td></tr>
+        <tr><td>印度</td><td>Reliance 在 Jamnagar 首批 AI 資料中心 2026 年超過 120 MW，長期規劃達 10 GW 綠電</td></tr>
+        <tr><td>英國</td><td>£11 億 AI 硬體計畫，含 £5 億主權 AI 基金與 £7.5 億國家級超級電腦</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="call pos">
+    <span class="label">最清晰的退出路徑</span>
+    <p>主權資本既是共同投資夥伴與退出買家，也是價格不敏感的競爭者。建議把它們當作<strong>下游買家</strong>而非競標對手——在其無法自行執行的中型工業資產（電力設備、機電服務）建立平台，再整體出售給尋求規模部署的主權資本。</p>
+  </div>
+
+  <h3>7.4 私募市場自身的資金動能</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>指標</th><th>數值</th><th>來源</th></tr></thead>
+      <tbody>
+        <tr><td>基礎設施基金 AUM／乾火藥</td><td>逾 <strong>$1.7 兆</strong>／約 <strong>$4,000 億</strong>（2025 年 9 月）</td><td>S&amp;P Global</td></tr>
+        <tr><td>募資中的基礎設施基金</td><td>695 檔，目標合計 <strong>$5,550 億</strong>（2026 年 5 月）</td><td>S&amp;P Global</td></tr>
+        <tr><td>私募基礎設施基金 2025 年募資</td><td>創紀錄 <strong>$2,507 億</strong>，較 2024 年 $988 億增逾 150%</td><td>S&amp;P Global</td></tr>
+        <tr><td>PE 於美國資料中心投資</td><td>2025 年 <strong>$457 億</strong>，占全國 $633.5 億的 <strong>72%</strong>，為至少五年新高</td><td>S&amp;P Global</td></tr>
+        <tr><td>新興市場 AI 相關私募資金流</td><td>2026 上半年 <strong>$88 億</strong>，已超過 2025 全年</td><td>Bloomberg</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="call">
+    <span class="label">警語</span>
+    <p>$4,000 億乾火藥追逐同一組資產，是<strong>未來三年報酬壓縮的最主要來源</strong>。這強化了本報告的核心建議——<strong>避開已被完全定價的核心資產（穩定期資料中心、大型 IPP），轉向資本尚未大量進入的工業服務與中型製造環節。</strong></p>
+  </div>
+  <p><strong>社會許可與環境：</strong>電價上漲已在部分美國州別引發政治反彈，資料中心專案的分區與許可難度上升；用水成為若干乾旱地區的否決性議題。專案的「社會許可風險」應與電力取得同列為第一級盡調項目，並納入時程與成本的機率加權。</p>
+</section>
+
+<section id="s8">
+  <p class="eyebrow">08 — Portfolio</p>
+  <h2 class="sec">投資組合建構</h2>
+  <p class="sec-lede">核心設計原則：以「風險因子」而非「產業層級」做分散。五層看似分散，實則共用同一個風險因子——超大規模業者的 capex 決策。</p>
+
+  <h3>8.1 真正的分散來自三個維度</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>分散維度</th><th>具體作法</th></tr></thead>
+      <tbody>
+        <tr><td><strong>合約層級</strong></td><td>合約化現金流（take-or-pay、PPA）vs 市場曝險（merchant）</td></tr>
+        <tr><td><strong>資本結構</strong></td><td>優先債／夾層／優先股／普通股，在同一主題上分層佈局</td></tr>
+        <tr><td><strong>驅動因子</strong></td><td>「AI 建設需求」（L1–L3）vs「AI 導入節省成本」（L5）——後者在 capex 放緩時<strong>反而受惠</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="call pos">
+    <p>第三項尤其關鍵：<strong>L5 的 Services-as-Software 策略與 L1–L3 呈天然對沖</strong>。若 AI 建設放緩，是因為投資報酬未兌現；但若 AI 真的無法降低企業成本，L5 才會失敗。<strong>兩者的失敗條件不同，這才是真正的分散。</strong></p>
+  </div>
+
+  <h3>8.2 依基金型態的建議</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>基金型態</th><th>主要配置</th><th>迴避</th><th>關鍵條款要求</th></tr></thead>
+      <tbody>
+        <tr><td><strong>併購型</strong></td><td>L1 電力設備與工程服務、L3 機電／散熱／運維、L5 Services-as-Software</td><td>資料中心資產本身、L4 全部</td><td>以谷底 EBITDA 設定槓桿；客戶集中度 covenant</td></tr>
+        <tr><td><strong>成長型</strong></td><td>L5 垂直 AI、L3 液冷與模組化、L4 的「鎬與鏟」</td><td>前沿模型公司</td><td>結構化保護、里程碑分批投入</td></tr>
+        <tr><td><strong>基礎設施</strong></td><td>Powered shell（7–8% cap rate）、表後發電、園區光纖</td><td>含 IT 設備的資產、未簽約產能</td><td>通過換租測試；母公司保證</td></tr>
+        <tr><td><strong>私募信貸</strong></td><td>資料中心開發貸、設備商 ABL、電力專案融資</td><td><span class="pill p-crit">GPU 抵押貸款</span></td><td>抵押品不得與違約情境正相關</td></tr>
+        <tr><td><strong>多策略</strong></td><td>上述全部＋預留 10% 逆週期彈藥</td><td>—</td><td>保留在 2027–28 潛在重設期進場的能力</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>8.3 存續期與 J 曲線管理</h3>
+  <div class="tw">
+    <table>
+      <caption>期限錯配是本主題最常見、也最少被討論的執行錯誤</caption>
+      <thead><tr><th>資產</th><th class="nowrap">經濟壽命</th><th>適合的載體</th></tr></thead>
+      <tbody>
+        <tr><td>GPU／IT 設備</td><td class="nowrap">3–6 年</td><td>不應以基金持有；應以合約覆蓋</td></tr>
+        <tr><td>機電設備</td><td class="nowrap">10–20 年</td><td>一般 buyout 基金（透過營運公司持有）</td></tr>
+        <tr><td>資料中心殼體</td><td class="nowrap">20–30 年</td><td>基礎設施基金、接續工具、永續型載體</td></tr>
+        <tr><td>發電與輸配電資產</td><td class="nowrap">25–40 年</td><td>長期基礎設施、退休金／保險直接投資</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>規則：不要把 25 年的資產放進 10 年的基金。</strong>若不可避免，必須在進場時就規劃接續基金或分階段出售路徑，並向 LP 事前揭露。</p>
+
+  <h3>8.4 集中度紀律</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>項目</th><th class="num">建議上限（占總授權）</th></tr></thead>
+      <tbody>
+        <tr><td>單一投資</td><td class="num">8%</td></tr>
+        <tr><td>單一層級</td><td class="num">35%</td></tr>
+        <tr><td><strong>對單一終端交易對手的穿透式曝險</strong></td><td class="num"><strong>20%</strong></td></tr>
+        <tr><td>未通過換租測試的資產合計</td><td class="num">15%</td></tr>
+        <tr><td>L4 直接曝險</td><td class="num">5%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="call">
+    <span class="label">最普遍的風險管理缺口</span>
+    <p>若投資組合中有變壓器廠、機電承包商、液冷廠、powered shell，其終端客戶可能都是同兩三家超大規模業者。<strong>必須以終端客戶而非直接客戶計算集中度。</strong>多數 GP 尚未建立此一計算。</p>
+  </div>
+</section>
+
+<section id="s9">
+  <p class="eyebrow">09 — Scenarios &amp; Monitoring</p>
+  <h2 class="sec">情境分析與監控儀表板</h2>
+
+  <h3>9.1 三情境</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th></th><th>基準情境<br><span class="pill p-neu">機率 55%</span></th><th>加速情境<br><span class="pill p-neu">20%</span></th><th>消化情境<br><span class="pill p-neu">25%</span></th></tr></thead>
+      <tbody>
+        <tr><td>描述</td><td>capex 續增但 2027 年增速放緩；應用層逐步兌現</td><td>應用層變現快於預期，capex 再加速；主權 AI 追加</td><td>2027–28 進入消化期，capex 持平至 −20~30%，信用利差擴大</td></tr>
+        <tr><td>L1 能源</td><td><span class="pill p-pos">強</span></td><td><span class="pill p-pos">極強</span></td><td><span class="pill p-warn">中性</span> 訂單延後但不取消</td></tr>
+        <tr><td>L2 晶片</td><td><span class="pill p-pos">強</span>但週期性</td><td><span class="pill p-pos">極強</span></td><td><span class="pill p-crit">弱</span> 庫存修正劇烈</td></tr>
+        <tr><td>L3 基礎設施（合約化）</td><td><span class="pill p-pos">強</span></td><td><span class="pill p-pos">極強</span></td><td><span class="pill p-warn">中性</span> 合約保護有效</td></tr>
+        <tr><td>L3（未合約化／neocloud）</td><td><span class="pill p-warn">中</span></td><td><span class="pill p-pos">強</span></td><td><span class="pill p-crit">極弱</span> 可能出現違約與資產重整</td></tr>
+        <tr><td>L4 模型</td><td><span class="pill p-warn">中</span> 價格戰持續</td><td><span class="pill p-pos">強</span></td><td><span class="pill p-crit">極弱</span> 融資窗口關閉</td></tr>
+        <tr><td>L5 應用</td><td><span class="pill p-warn">中</span> 逐步兌現</td><td><span class="pill p-pos">極強</span></td><td><span class="pill p-pos">中至強</span> 成本壓力反而加速導入</td></tr>
+        <tr><td><strong>PE 行動</strong></td><td>依 8.1 配置執行</td><td>加速部署，但提高進場紀律</td><td><strong>啟動逆週期部署：</strong>折價收購 powered land、承接不良 GPU 資產、整合陷入困境的工程承包商</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="call pos">
+    <span class="label">關鍵不對稱</span>
+    <p>消化情境對本報告建議的配置（L1 工業服務＋L3 合約化＋L5 Services-as-Software）傷害有限，卻對市場共識的配置（neocloud 股權、未合約化產能、L4 直接投資）造成毀滅性打擊。<strong>這個不對稱性就是本配置的核心價值。</strong></p>
+  </div>
+
+  <h3>9.2 監控儀表板：12 項領先指標</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th style="width:32px">#</th><th>指標</th><th>目前狀態（2026/8）</th><th>警戒閾值</th><th>意涵與行動</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><strong>GPU 一年期合約價 vs 隨選價價差</strong></td><td>合約 $2.65／hr、隨選 $2.53、現貨低至 $1.43</td><td>價差收斂至 0 或轉負</td><td><span class="pill p-crit">首要指標</span> 收斂＝供給趕上需求 → 立即停止所有未合約化產能投資</td></tr>
+        <tr><td>2</td><td>超大規模業者 capex 指引修正</td><td>2026 約 $690bn、2027 約 $870bn（上調中）</td><td>連續兩季下調</td><td>全面暫停 L2、L3 新增部位</td></tr>
+        <tr><td>3</td><td>capex／營運現金流比率</td><td>約 94%</td><td>持續 &gt;100% 且伴隨發債增加</td><td>縮短債務期限、提高擔保要求</td></tr>
+        <tr><td>4</td><td>超大規模業者信用利差</td><td>五家中四家落後大盤</td><td>相對利差再擴 50 bps</td><td>交易對手信用惡化，重估換租測試</td></tr>
+        <tr><td>5</td><td>主要市場空置率</td><td>1.4%（北維 0.5%）</td><td>升破 3%</td><td>供給趕上，powered shell 溢價消失</td></tr>
+        <tr><td>6</td><td>次年交付產能預租率</td><td>96%</td><td>跌破 85%</td><td>需求動能轉弱的最早訊號之一</td></tr>
+        <tr><td>7</td><td>變壓器／開關設備交期</td><td>75–160 週</td><td>縮短逾 25%</td><td>L1 瓶頸鬆動 → 設備商訂價權下降，考慮退出</td></tr>
+        <tr><td>8</td><td>燃氣輪機交期</td><td>3–4 年</td><td>縮短至 &lt;2 年</td><td>同上</td></tr>
+        <tr><td>9</td><td>CoWoS／HBM 預訂狀況</td><td>完全售罄；HBM 積壓交期報導達 52 週</td><td>出現可用產能</td><td>L2 週期見頂訊號</td></tr>
+        <tr><td>10</td><td>二手 H100 成交價</td><td>$15,000–20,000</td><td>跌破 $10,000</td><td>GPU 殘值假設全面失效，重估所有含 IT 資產</td></tr>
+        <tr><td>11</td><td>折舊年限假設變動</td><td>已有延長爭議</td><td>任一大型業者再度延長</td><td>獲利品質下降的可靠早期訊號</td></tr>
+        <tr><td>12</td><td><strong>企業能歸因 EBIT 的比例</strong></td><td><strong>39%</strong></td><td>升破 55%／跌破 30%</td><td><span class="pill p-pos">最終驗證指標</span> 升破＝L5 兌現，加碼應用層；跌破＝整個結構的償債基礎鬆動</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>建議執行頻率：</strong>指標 1、2、4、10 每月；其餘每季。指標 1 與 12 應直接進入投資委員會的固定議程。</p>
+</section>
+
+<section id="s10">
+  <p class="eyebrow">10 — Roadmap</p>
+  <h2 class="sec">執行路線圖</h2>
+
+  <h3>第 1 階段 · 0–6 個月：防守與定位</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>工作</th><th>產出</th></tr></thead>
+      <tbody>
+        <tr><td>對現有投資組合執行「AI 可替代性壓力測試」</td><td>全部部位分級，並對「被取代」級啟動退出</td></tr>
+        <tr><td>建立<strong>穿透式終端客戶曝險</strong>計算</td><td>全基金層級的集中度儀表板</td></tr>
+        <tr><td>建立 9.2 節的 12 項指標監控機制</td><td>月報／季報，進入 IC 議程</td></tr>
+        <tr><td>鎖定 2–3 個 L1／L3 工業服務平台標的</td><td>完成 LOI</td></tr>
+        <tr><td>招募產業營運夥伴</td><td>至少 2 位 operating partner（電力工程、資料中心運維、專業服務營運）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>第 2 階段 · 6–18 個月：核心部署</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>工作</th><th>目標</th></tr></thead>
+      <tbody>
+        <tr><td>完成 L1 電力設備／工程服務平台首購與前 2–3 件 add-on</td><td>部署授權的 15–20%</td></tr>
+        <tr><td>完成 L3 機電／散熱／運維平台建立</td><td>部署 15–20%</td></tr>
+        <tr><td>啟動 2–3 件 Services-as-Software 收購並導入 AI 營運改造</td><td>部署 10–15%</td></tr>
+        <tr><td>建立 powered shell／表後發電的專案管道</td><td>至少 3 個具併網里程碑的專案</td></tr>
+        <tr><td>與 1–2 家主權基金建立共同投資關係</td><td>明確的下游退出路徑</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>第 3 階段 · 18–36 個月：收割與逆週期</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>工作</th><th>目標</th></tr></thead>
+      <tbody>
+        <tr><td>對 L1／L3 平台執行第一次部分變現（整體出售或接續基金）</td><td>實現 DPI</td></tr>
+        <tr><td>依情境訊號決定是否啟動逆週期部署</td><td>保留 10% 乾火藥</td></tr>
+        <tr><td>對 Services-as-Software 資產以「利潤率結構性提升」敘事退出</td><td>目標倍數擴張 2–4x EBITDA</td></tr>
+        <tr><td>重新評估 L2 部位是否已進入週期高點</td><td>若指標 7–9 觸發，執行退出</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s11">
+  <p class="eyebrow">11 — Due Diligence</p>
+  <h2 class="sec">分層盡職調查清單</h2>
+
+  <h3>L1 能源（10 項必查）</h3>
+  <ol>
+    <li>併網許可的<strong>法律地位</strong>：是排隊順位、意向書，還是已簽署的互連協議？（三者價值差異達數倍）</li>
+    <li>電力容量的<strong>可轉讓性</strong>與變更用途限制</li>
+    <li>積壓訂單的<strong>可執行性</strong>：訂金比例、取消條款、客戶重複下單比例</li>
+    <li>關鍵原物料（銅、電工鋼片）的成本轉嫁條款</li>
+    <li>產能擴張所需 capex 與交付前置時間</li>
+    <li>高壓技師的人數、平均年資、流失率、薪資通膨</li>
+    <li>客戶集中度（穿透至終端）</li>
+    <li>社會許可風險：分區、環評、用水、社區意見</li>
+    <li>監管與電價政策的區域曝險</li>
+    <li>若最大客戶消失，訂單重新配置至公用事業／工業客戶的可行性</li>
+  </ol>
+
+  <h3>L2 晶片供應鏈</h3>
+  <ol>
+    <li>週期定位：以「谷底 EBITDA」重算槓桿</li>
+    <li>對單一晶圓廠／單一世代的技術依賴</li>
+    <li>出口管制與對外投資審查的適用性</li>
+    <li>產能地理分布與地緣安全溢價</li>
+    <li>客戶認證（qualification）壁壘的真實深度與轉換成本</li>
+  </ol>
+
+  <h3>L3 基礎設施</h3>
+  <ol>
+    <li><strong>換租測試</strong>（7.1 節）——不通過即否決</li>
+    <li>租約條款：take-or-pay？power floor？母公司保證？終止與 ramp 條款？</li>
+    <li>交易對手的信用評等與穿透式集中度</li>
+    <li>電力供應的<strong>確定性</strong>（已通電／已核准／僅申請中）</li>
+    <li>技術世代風險：液冷升級路徑、機櫃密度上限</li>
+    <li>建置成本與工期的實際履約紀錄（非承諾）</li>
+    <li>IT 設備的所有權歸屬與折舊年限假設</li>
+    <li>若為服務型標的：技師留任、加班比率、專案毛利的真實性</li>
+    <li>保險、責任與 SLA 罰則曝險</li>
+    <li>退出路徑：買家是誰？主權基金／infra 基金／策略買家的實際意願</li>
+  </ol>
+
+  <h3>L5 應用</h3>
+  <ol>
+    <li><strong>AI 可替代性測試</strong>：一個 agent 能否複製核心功能？</li>
+    <li>資料資產的<strong>專屬性</strong>與法律可用性（客戶資料使用權）</li>
+    <li>客戶合約中的成本節省分享條款</li>
+    <li>底層模型依賴度與可切換性（是否為多模型架構）</li>
+    <li>人力削減的法規與工會限制</li>
+    <li>AI 導入後的利潤率提升是<strong>已實現</strong>還是<strong>計畫中</strong>（只給已實現的部分定價）</li>
+    <li>淨收入留存率（NRR）與客戶流失的近期趨勢</li>
+    <li>定價模式的可持續性（席次制 vs 成果制的轉換風險）</li>
+  </ol>
+</section>
+
+<section id="sa">
+  <p class="eyebrow">附錄 A</p>
+  <h2 class="sec">五層對照地圖</h2>
+  <p class="sec-lede">供理解產業結構之用，<strong>不構成任何個股意見</strong>。</p>
+
+  <h3>A.1 公開市場對照（全球）</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>層</th><th>代表環節</th><th>公開市場代表</th></tr></thead>
+      <tbody>
+        <tr><td>L1 能源</td><td>發電、輸配電設備、電力工程</td><td>大型電力設備集團、獨立發電商、電氣工程服務商、燃氣輪機製造商</td></tr>
+        <tr><td>L2 晶片</td><td>GPU／ASIC、晶圓代工、HBM、先進封裝、EDA、半導體設備</td><td>NVIDIA、AMD、Broadcom、台積電、SK hynix、Micron、Samsung、ASML、應材</td></tr>
+        <tr><td>L3 基礎設施</td><td>伺服器組裝、網通、散熱、資料中心、雲端</td><td>超大規模雲端業者、伺服器 ODM、網通與光通訊商、資料中心 REIT、neocloud</td></tr>
+        <tr><td>L4 模型</td><td>基礎模型</td><td>多為私有公司（OpenAI、Anthropic、xAI 等）＋大型科技公司內部實驗室</td></tr>
+        <tr><td>L5 應用</td><td>垂直 SaaS、agent、機器人、自駕</td><td>企業軟體商、醫療／法律／金融科技、工業自動化、自駕平台</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>A.2 台灣／亞洲供應鏈對照</h3>
+  <p>台灣在五層中的曝險高度集中於 <strong>L2 與 L3</strong>，這是理解台灣資產估值的關鍵。</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th>層</th><th>台灣的位置</th><th>公開報導中常被歸類的代表企業</th></tr></thead>
+      <tbody>
+        <tr><td>L1 能源</td><td>相對薄弱；電力供給本身為在地限制因素</td><td>重電、電力工程、儲能業者</td></tr>
+        <tr><td>L2 晶片</td><td><strong>全球核心</strong>：先進製程與先進封裝</td><td>台積電（晶圓代工＋CoWoS）</td></tr>
+        <tr><td>L3 基礎設施</td><td><strong>全球核心</strong>：伺服器組裝、散熱、電源、機櫃</td><td>廣達、緯穎、鴻海、研華（伺服器與系統）；台達電（電源與散熱）</td></tr>
+        <tr><td>L4 模型</td><td>幾乎不參與</td><td>—</td></tr>
+        <tr><td>L5 應用</td><td>分散、規模小</td><td>工業自動化、醫療資訊、智慧製造</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>對亞洲 PE 的三項意涵：（1）</strong>台灣的中型供應鏈企業（散熱模組、電源、精密機構件、線材、機櫃、測試）<strong>大量為家族企業且面臨接班問題</strong>，是併購與整合的合理標的池。<strong>（2）</strong>台灣資產的估值同時承載「AI 成長溢價」與「地緣風險折價」；<strong>在交易結構中處理地緣風險（海外第二產能、跨國控股架構），是最直接的價值創造槓桿。</strong><strong>（3）</strong>日、韓在 L2（記憶體、材料、設備）與 L1（重電）具備深度；東南亞正成為封測與資料中心的外溢承接地，是產能分散主題的執行地點。</p>
+</section>
+
+<section id="sb">
+  <p class="eyebrow">附錄 B</p>
+  <h2 class="sec">關鍵數據信心度總表</h2>
+  <div class="tw">
+    <table>
+      <thead><tr><th>數據</th><th>數值</th><th>來源</th><th>信心度</th><th>備註</th></tr></thead>
+      <tbody>
+        <tr><td>五層蛋糕框架本身</td><td>能源／晶片／基礎設施／模型／應用</td><td>NVIDIA、Futurum</td><td><span class="pill p-pos">高</span></td><td>原始論述明確</td></tr>
+        <tr><td>2026 資料中心 capex</td><td>近 $1 兆</td><td>Dell'Oro</td><td><span class="pill p-pos">中高</span></td><td>定義差異大，需注意口徑</td></tr>
+        <tr><td>2030 資料中心 capex</td><td>$1.7 兆</td><td>Dell'Oro</td><td><span class="pill p-warn">中</span></td><td>另有 $6.7 兆的更高口徑預測</td></tr>
+        <tr><td>空置率 1.4%／北維 0.5%</td><td>—</td><td>JLL／CBRE</td><td><span class="pill p-pos">高</span></td><td>一級不動產顧問實地統計</td></tr>
+        <tr><td>2026 交付產能 96% 預租</td><td>—</td><td>JLL</td><td><span class="pill p-pos">高</span></td><td>—</td></tr>
+        <tr><td>資本化率 5.5–8.0%</td><td>—</td><td>JLL Q1 2026</td><td><span class="pill p-pos">中高</span></td><td>交易樣本有限</td></tr>
+        <tr><td>建置成本 $11–20M／MW</td><td>—</td><td>產業／JLL</td><td><span class="pill p-warn">中</span></td><td>依冷卻方式與地區差異大</td></tr>
+        <tr><td>變壓器交期 75–160 週</td><td>—</td><td>pv magazine、Terrapin</td><td><span class="pill p-pos">中高</span></td><td>多方交叉驗證一致</td></tr>
+        <tr><td>燃氣輪機交期 3–4 年</td><td>—</td><td>產業報導</td><td><span class="pill p-warn">中</span></td><td>「7 年」的說法為個案</td></tr>
+        <tr><td>半導體 2026 年 $9,750 億、+25%</td><td>—</td><td>產業預測</td><td><span class="pill p-warn">中</span></td><td>各家預測分歧</td></tr>
+        <tr><td>CoWoS 完全售罄</td><td>—</td><td>產業追蹤</td><td><span class="pill p-warn">中</span></td><td>二級研究，方向可信</td></tr>
+        <tr><td>GPU 合約 $2.65／隨選 $2.53／現貨 $1.43</td><td>—</td><td>SemiAnalysis 指數及二級來源</td><td><span class="pill p-warn">中</span></td><td><strong>建議 GP 自行向 neocloud 詢價驗證</strong></td></tr>
+        <tr><td>二手 H100 $15–20k</td><td>—</td><td>二級來源</td><td><span class="pill p-crit">中低</span></td><td>市場不透明</td></tr>
+        <tr><td>超大規模 capex $690bn／$870bn</td><td>2026／2027</td><td>賣方共識</td><td><span class="pill p-warn">中</span></td><td>隨財報季快速變動</td></tr>
+        <tr><td>超大規模發債 $1,360 億 YTD</td><td>—</td><td>Man Group</td><td><span class="pill p-pos">中高</span></td><td>—</td></tr>
+        <tr><td>表外承諾 $1.65 兆</td><td>—</td><td>獨立研究</td><td><span class="pill p-crit">低</span></td><td>方法論未公開，僅作方向參考</td></tr>
+        <tr><td>AI agent 軟體支出 $2,065 億</td><td>2026</td><td>Gartner</td><td><span class="pill p-pos">中高</span></td><td>定義寬鬆，含既有軟體的 AI 功能</td></tr>
+        <tr><td>僅 39% 企業能歸因 EBIT</td><td>—</td><td>企業調查</td><td><span class="pill p-warn">中</span></td><td><strong>本報告最重要的單一指標</strong></td></tr>
+        <tr><td>軟體收購中位數 3.2x</td><td>2026 YTD</td><td>S&amp;P Global</td><td><span class="pill p-pos">中高</span></td><td>樣本偏中小型交易</td></tr>
+        <tr><td>私募基礎設施 2025 募資 $2,507 億</td><td>—</td><td>S&amp;P Global</td><td><span class="pill p-pos">高</span></td><td>—</td></tr>
+        <tr><td>PE 於美國資料中心 2025 投資 $457 億</td><td>占比 72%</td><td>S&amp;P Global</td><td><span class="pill p-pos">高</span></td><td>—</td></tr>
+        <tr><td>Anthropic 估值近 $1 兆</td><td>2026/5</td><td>CNBC</td><td><span class="pill p-pos">高</span></td><td>一級財經媒體</td></tr>
+        <tr><td>OpenAI／Anthropic ARR</td><td>$33bn／$45bn</td><td>二手彙整平台</td><td><span class="pill p-crit">低</span></td><td>各平台數字矛盾，僅取方向</td></tr>
+        <tr><td>人形機器人 2026 募資 $86 億</td><td>—</td><td>二級來源</td><td><span class="pill p-warn">中</span></td><td>—</td></tr>
+        <tr><td>主權 AI 承諾（GCC &gt;$2,000 億等）</td><td>—</td><td>IISS 等</td><td><span class="pill p-warn">中</span></td><td>承諾金額與實際部署差距大</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="sc">
+  <p class="eyebrow">附錄 C</p>
+  <h2 class="sec">名詞表</h2>
+  <div class="tw">
+    <table>
+      <tbody>
+        <tr><td class="nowrap"><strong>約束層級</strong><br>Constraint hierarchy</td><td>本報告對五層蛋糕的核心再詮釋：產出受限於最緊的一層，經濟租集中於瓶頸層</td></tr>
+        <tr><td class="nowrap"><strong>換租測試</strong><br>Re-tenanting test</td><td>假設現有交易對手第 3 年消失，租金降 40%、空租 12 個月，資產是否仍能償債</td></tr>
+        <tr><td class="nowrap"><strong>Powered land／shell</strong></td><td>已取得併網電力容量的土地／已完成殼體與電力引入但不含 IT 設備的資料中心</td></tr>
+        <tr><td class="nowrap"><strong>Take-or-pay</strong></td><td>不論實際使用與否，租戶皆須支付約定金額的合約條款</td></tr>
+        <tr><td class="nowrap"><strong>Neocloud</strong></td><td>專營 GPU 算力租賃的新型雲端業者</td></tr>
+        <tr><td class="nowrap"><strong>Backlog／RPO</strong></td><td>合約積壓訂單／剩餘履約義務。是訂單，不是營收</td></tr>
+        <tr><td class="nowrap"><strong>Services-as-Software</strong></td><td>收購勞力密集服務業並以 AI 重寫成本結構，使其財務特徵接近軟體</td></tr>
+        <tr><td class="nowrap"><strong>穿透式曝險</strong><br>Look-through exposure</td><td>以最終端客戶而非直接客戶計算的集中度</td></tr>
+        <tr><td class="nowrap"><strong>CoWoS</strong></td><td>台積電的 2.5D 先進封裝技術，整合邏輯晶片與 HBM</td></tr>
+        <tr><td class="nowrap"><strong>PUE</strong></td><td>電力使用效率＝總設施用電 ÷ IT 設備用電</td></tr>
+        <tr><td class="nowrap"><strong>循環性融資</strong><br>Circular financing</td><td>產業鏈上下游相互投資／授信，使需求真實性難以辨識</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="sd">
+  <p class="eyebrow">附錄 D</p>
+  <h2 class="sec">資料來源</h2>
+
+  <h3 class="srch">一級來源</h3>
+  <ul class="srcs">
+    <li><a href="https://blogs.nvidia.com/blog/davos-wef-blackrock-ceo-larry-fink-jensen-huang/">NVIDIA Blog — Jensen Huang on AI's 'Five-Layer Cake' at Davos</a></li>
+    <li><a href="https://blogs.nvidia.com.tw/blog/ai-5-layer-cake/">NVIDIA 台灣 — AI 是一個五層蛋糕</a></li>
+    <li><a href="https://www.forbes.com/sites/bernardmarr/2026/01/22/davos-2026-jensen-huang-on-the-five-layer-ai-cake-the-ai-bubble-and-key-ai-breakthroughs/">Forbes — Davos 2026: Jensen Huang On The Five Layer AI Cake</a></li>
+    <li><a href="https://futurumgroup.com/research-reports/five-layers-of-the-ai-cake/">Futurum Group — Five Layers of the AI Cake</a></li>
+    <li><a href="https://www.jll.com/en-us/newsroom/data-center-availability-crisis-deepens-as-vacancy-hits-historic-low">JLL — Data center vacancy hits historic low</a></li>
+    <li><a href="https://www.cbre.com/press-releases/northern-virginia-data-center-rents-climb-as-vacancy-rates-remain-near-all-time-low">CBRE — Northern Virginia Data Center Rents Climb</a></li>
+    <li><a href="https://www.cbre.com/insights/reports/global-data-center-trends-2026">CBRE — Global Data Center Trends 2026</a></li>
+    <li><a href="https://www.delloro.com/news/ai-boom-drives-data-center-capex-to-1-7-trillion-by-2030/">Dell'Oro — Data Center Capex to $1.7 Trillion by 2030</a></li>
+    <li><a href="https://www.goldmansachs.com/insights/articles/tracking-trillions-the-assumptions-shaping-scale-of-the-ai-build-out">Goldman Sachs — Tracking Trillions</a></li>
+    <li><a href="https://www.goldmansachs.com/insights/articles/private-markets-expected-to-have-growing-role-in-data-center-financing">Goldman Sachs — Private Markets in Data Center Financing</a></li>
+    <li><a href="https://www.pimco.com/us/en/insights/ai-credit-expansion-assessing-the-micro-and-macro-risks">PIMCO — AI Credit Expansion: Micro and Macro Risks</a></li>
+    <li><a href="https://www.man.com/insights/2026-h2-credit-outlook">Man Group — H2 2026 Credit Outlook: Boom or Bubble?</a></li>
+    <li><a href="https://www.dallasfed.org/research/economics/2026/0210-searls-aifinancing">Dallas Fed — AI debt financing and interest rates</a></li>
+    <li><a href="https://www.spglobal.com/market-intelligence/en/news-insights/articles/2026/5/private-equity-investment-surge-sends-us-data-center-deals-to-5-year-high-100947405">S&amp;P Global — PE investment surge in US data centers</a></li>
+    <li><a href="https://www.spglobal.com/market-intelligence/en/news-insights/articles/2026/5/rising-private-infrastructure-fundraising-data-center-investment-boom-101708422">S&amp;P Global — Rising private infrastructure fundraising</a></li>
+    <li><a href="https://www.spglobal.com/market-intelligence/en/news-insights/articles/2026/5/exit-outlook-dims-for-private-equity-s-long-held-software-investments-100924122">S&amp;P Global — Exit outlook dims for PE software investments</a></li>
+    <li><a href="https://www.pwc.com/us/en/services/consulting/deals/library/ai-software-valuations-ma-private-equity.html">PwC — How AI is reshaping software valuations in M&amp;A</a></li>
+    <li><a href="https://www.pwc.com/us/en/industries/financial-services/library/private-equity-deals-outlook.html">PwC — US Deals 2026 midyear outlook: Private equity</a></li>
+    <li><a href="https://kpmg.com/de/en/media/press-releases/2026/03/m-a-market-2026-private-equity-drives-the-upturn-carve-outs-in-focus-ai-transforms-deals.html">KPMG — M&amp;A market 2026</a></li>
+    <li><a href="https://www.ropesgray.com/en/insights/viewpoints/102mvfl/data-center-investment-in-2026-ai-demand-power-constraints-and-private-equity">Ropes &amp; Gray — Data Center Investment in 2026</a></li>
+    <li><a href="https://www.cnbc.com/2026/05/28/anthropic-open-ai-startup-value.html">CNBC — Anthropic nears $1 trillion valuation</a></li>
+    <li><a href="https://www.cnbc.com/2026/07/26/what-more-expensive-corporate-debt-could-mean-for-the-ai-buildout.html">CNBC — More expensive corporate debt and the AI buildout</a></li>
+    <li><a href="https://www.congress.gov/crs-product/R48642">Congress.gov CRS — U.S. Export Controls and China</a></li>
+    <li><a href="https://www.chathamhouse.org/2026/04/ai-export-controls-are-not-best-bargaining-chip">Chatham House — AI export controls</a></li>
+    <li><a href="https://www.iiss.org/publications/strategic-comments/2026/06/gulf-ai-infrastructure-and-the-limits-of-technological-sovereignty/">IISS — Gulf AI infrastructure and technological sovereignty</a></li>
+    <li><a href="https://www.atlanticcouncil.org/in-depth-research-reports/issue-brief/supply-chain/">Atlantic Council — Supply chain issue brief</a></li>
+    <li><a href="https://news.skhynix.com/2026-market-outlook-focus-on-the-hbm-led-memory-supercycle/">SK hynix — 2026 Market Outlook: HBM-led Memory Supercycle</a></li>
+    <li><a href="https://www.tomshardware.com/tech-industry/coreweave-ceo-mike-intrator-says-it-has-signed-an-a100-contract-running-into-2029">Tom's Hardware — CoreWeave A100 contracts into 2029</a></li>
+  </ul>
+
+  <h3 class="srch">二級來源</h3>
+  <ul class="srcs">
+    <li><a href="https://www.utilitydive.com/news/data-center-colocation-vacancies-plummet-jll/757982/">Utility Dive — Data center vacancies plummet</a></li>
+    <li><a href="https://pv-magazine-usa.com/2026/05/11/u-s-transformer-market-faces-severe-supply-constraints-as-lead-times-extend-to-four-years/">pv magazine USA — Transformer lead times extend to four years</a></li>
+    <li><a href="https://terrapincg.com/news/switchgear-transformer-generator-lead-times-2026">Terrapin CG — Switchgear, Transformer, Generator Lead Times 2026</a></li>
+    <li><a href="https://www.datacenterknowledge.com/build-design/ai-data-center-boom-rewires-us-power-supply-chain">Data Center Knowledge — AI Data Center Boom Rewires US Power Supply Chain</a></li>
+    <li><a href="https://build.inc/insights/hyperscale-data-center-lease-terms-2026">Build.inc — Hyperscale Data Center Lease Terms in 2026</a></li>
+    <li><a href="https://build.inc/insights/powered-shell-data-centers">Build.inc — Powered Shell Data Centers</a></li>
+    <li><a href="https://datacenterhawk.com/resources/market-insights/2026-data-center-deal-trends">datacenterHawk — 2026 Data Center Deal Trends</a></li>
+    <li><a href="https://newsletter.semianalysis.com/p/isscc-2026-nvidia-and-broadcom-cpo">SemiAnalysis — ISSCC 2026</a></li>
+    <li><a href="https://siliconanalysts.com/analysis/foundry-allocation-status-q1-2026">Silicon Analysts — TSMC Foundry Allocation 2026</a></li>
+    <li><a href="https://futurumgroup.com/insights/ai-capex-2026-the-690b-infrastructure-sprint/">Futurum — AI Capex 2026: The $690B Infrastructure Sprint</a></li>
+    <li><a href="https://www.globaldatacenterhub.com/p/q1-2026-the-quarter-ai-infrastructure">Global Data Center Hub — Q1 2026: Energy-Constrained</a></li>
+    <li><a href="https://www.globalelectricity.org/data-centers-energy-consumption/">Global Electricity — Data Centers and AI Energy Consumption</a></li>
+    <li><a href="https://finance.yahoo.com/technology/ai/articles/private-capital-rushes-fund-ai-095853964.html">Bloomberg／Yahoo Finance — Private Capital Rushes to Fund AI Buildout</a></li>
+    <li><a href="https://developmentstoday.com/ai-robotics/nvidia-gtc-2026-physical-ai-robotics-platform-expansion">Developments Today — Nvidia GTC 2026: Physical AI</a></li>
+    <li><a href="https://www.amcompute.com/blog/gpu-depreciation-residual-value-report-2026">AM Compute — GPU Depreciation &amp; Residual Value Report 2026</a></li>
+    <li><a href="https://www.techtimes.com/articles/324054/20260812/coreweave-q2-2026-129b-backlog-grew-296b-six-weeks-despite-50-default-odds.htm">Tech Times — CoreWeave Q2 2026 backlog</a></li>
+    <li><a href="https://www.datamintelligence.com/blogs/enterprise-ai-agents-investment-outlook-2026-enterprise-ai-spending-trends">DataM Intelligence — Enterprise AI Agents Investment Outlook 2026</a></li>
+    <li><a href="https://timharper.net/humanoid-robot-funding-physical-ai/">Tim Harper — Humanoid Robot Funding Is Accelerating</a></li>
+  </ul>
+
+  <h3 class="srch">中文產業解讀</h3>
+  <ul class="srcs">
+    <li><a href="https://www.bnext.com.tw/article/90287/nvidia-jensen-huang-ai-infrastructure">數位時代 — 黃仁勳圖解「AI五層蛋糕」架構</a></li>
+    <li><a href="https://www.deloitte.com/tw/tc/services/consulting/perspectives/ai-five-layer-model-taiwan-enterprises.html">勤業眾信 — 「AI 五層蛋糕論」給台灣企業的策略轉型啟示</a></li>
+    <li><a href="https://www.cw.com.tw/article/5141414">天下雜誌 — 哪些產業最有潛力？</a></li>
+    <li><a href="https://www.sinotrade.com.tw/richclub/hotstock/-69b0d396d253e8633a8c004a">豐雲學堂 — 台廠有哪些相關概念股？</a></li>
+    <li><a href="https://blog.104.com.tw/nvidia-jensen-huang-ai-5-layer-cake/">104 職場力 — 台積電、廣達、台達電在哪一層？</a></li>
+    <li><a href="https://www.blocktempo.com/jensen-huang-ai-five-layer-cake-energy-chips-infrastructure-models-applications-2/">動區動趨 — AI 五層蛋糕論</a></li>
+  </ul>
+</section>
+
+<section class="closer">
+  <p class="eyebrow">結語</p>
+  <h2 class="sec">三句話</h2>
+  <ol>
+    <li><strong>五層蛋糕的正確用法是找出當下的瓶頸，而不是把資金平均攤在五層上。</strong>2026 年的瓶頸在電力與電力設備，2028 年的瓶頸會在應用層的變現能力。</li>
+    <li><strong>私募基金在這個主題中的比較優勢，不在於比別人更看好 AI，而在於能買下並改造那些「無論 AI 成敗都必須存在」的實體與人力密集事業。</strong>電力工程、機電施工、資料中心運維，以及可被 AI 重寫成本結構的專業服務業——這四類資產同時具備進場倍數合理、現金流為正、可承載債務，以及真實的 AI 需求連結。</li>
+    <li><strong>最大的風險不是 AI 失敗，而是用錯誤的資本結構去持有正確的資產。</strong>換租測試、穿透式集中度、避免抵押品與違約情境正相關——這三項紀律的價值，高於任何對 AI 前景的判斷。</li>
+  </ol>
+  <p class="foot">本報告由產業分析框架與公開資料綜合編製，供投資決策參考之用，不構成投資建議。所有前瞻性陳述均涉及不確定性，實際結果可能有重大差異。資料截止於 2026 年 8 月上旬。</p>
+</section>
+
+</main>
+</div>
+</div>
