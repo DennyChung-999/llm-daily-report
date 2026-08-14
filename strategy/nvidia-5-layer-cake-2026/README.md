@@ -5,8 +5,22 @@
 
 | 檔案 | 說明 |
 |---|---|
+| `deck.pptx` | **簡報檔（24 頁，PowerPoint 16:9）**——可直接編輯與匯出 |
+| `deck.pdf` | 簡報的 PDF 版，便於快速閱覽與分發 |
 | `report.md` | 報告全文（Markdown，約 73 KB） |
 | `report.html` | 可分享的網頁版，含三張自製圖表（深／淺色自適應） |
+| `build-deck.js` | 簡報生成腳本（pptxgenjs）；改內容後重跑即可重新產生 deck.pptx |
+
+## 重新產生簡報
+
+```bash
+npm install pptxgenjs
+node build-deck.js deck.pptx
+```
+
+簡報字型指定為 **Microsoft JhengHei（微軟正黑體）** 與 **Cambria**（數字與英文標籤）。
+Windows／macOS 的 Microsoft Office 皆內建這兩套字型；若在其他環境開啟，
+請確認系統有安裝繁體中文字型，否則會以替代字型顯示。
 
 ## 核心命題
 
